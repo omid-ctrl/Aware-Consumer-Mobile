@@ -1,0 +1,367 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aware-consumer.invalid/schemas/parity-ledger.schema.json",
+  "title": "Aware Consumer machine-readable parity ledger",
+  "description": "Schema for the exact table mirror and row-level closure evidence required by docs/PARITY_LEDGER.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "version",
+    "source",
+    "vocabularies",
+    "sections"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "./schemas/parity-ledger.schema.json"
+    },
+    "version": {
+      "const": 1
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "markdown",
+        "closureRule"
+      ],
+      "properties": {
+        "markdown": {
+          "const": "docs/PARITY_LEDGER.md"
+        },
+        "closureRule": {
+          "const": "docs/PARITY_LEDGER.md#closure-procedure-for-any-ledger-row"
+        }
+      }
+    },
+    "vocabularies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "evidence",
+        "access"
+      ],
+      "properties": {
+        "status": {
+          "type": "array",
+          "minItems": 7,
+          "maxItems": 7,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/statusCode"
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 10,
+          "maxItems": 10,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/evidenceCode"
+          }
+        },
+        "access": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/accessCode"
+          }
+        }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "items": {
+        "$ref": "#/$defs/section"
+      }
+    }
+  },
+  "$defs": {
+    "statusCode": {
+      "type": "string",
+      "enum": [
+        "NS",
+        "IMP",
+        "VI",
+        "VA",
+        "BL-BE",
+        "DEF-A",
+        "PASS"
+      ]
+    },
+    "evidenceCode": {
+      "type": "string",
+      "enum": [
+        "U",
+        "C",
+        "R",
+        "K",
+        "E",
+        "V",
+        "A",
+        "P",
+        "S",
+        "D"
+      ]
+    },
+    "accessCode": {
+      "type": "string",
+      "enum": [
+        "PUBLIC",
+        "PUBLIC-GATED",
+        "AUTH",
+        "PROTECTED",
+        "DEV"
+      ]
+    },
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "stringReferenceList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/nonEmptyString"
+      }
+    },
+    "repositoryFileReference": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!\\./)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*(?:^|/)\\.(?:/|$))(?!.*//)(?!.*\\\\).+$"
+    },
+    "repositoryFileReferenceList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/repositoryFileReference"
+      }
+    },
+    "closureTestId": {
+      "type": "string",
+      "pattern": "^(?:R|D|P|S|X|Q|WD|DEC)-[0-9]{3}-(?:U|C|R|K|E|V|A|P|S|D)-[0-9]{3}(?:_[a-z0-9]+(?:_[a-z0-9]+)*)?$"
+    },
+    "closureTestIdList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/closureTestId"
+      }
+    },
+    "iosEvidenceReference": {
+      "type": "string",
+      "pattern": "^artifacts/[0-9a-f]{40}/ios/[^/]+/[^/]+/manifest\\.json$"
+    },
+    "iosEvidenceReferenceList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/iosEvidenceReference"
+      }
+    },
+    "androidEvidenceReference": {
+      "type": "string",
+      "pattern": "^artifacts/[0-9a-f]{40}/android/[^/]+/[^/]+/manifest\\.json$"
+    },
+    "androidEvidenceReferenceList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/androidEvidenceReference"
+      }
+    },
+    "adrReference": {
+      "type": "string",
+      "pattern": "^docs/adr/ADR-[0-9]{3}-[a-z0-9]+(?:-[a-z0-9]+)*\\.md$"
+    },
+    "adrReferenceList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/adrReference"
+      }
+    },
+    "closureEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mobileImplementationRefs",
+        "testIds",
+        "iosEvidence",
+        "androidEvidence",
+        "owner",
+        "deviationDecisionRefs",
+        "sourceLockResult"
+      ],
+      "properties": {
+        "mobileImplementationRefs": {
+          "$ref": "#/$defs/repositoryFileReferenceList"
+        },
+        "testIds": {
+          "$ref": "#/$defs/closureTestIdList"
+        },
+        "iosEvidence": {
+          "$ref": "#/$defs/iosEvidenceReferenceList"
+        },
+        "androidEvidence": {
+          "$ref": "#/$defs/androidEvidenceReferenceList"
+        },
+        "owner": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "deviationDecisionRefs": {
+          "$ref": "#/$defs/adrReferenceList"
+        },
+        "sourceLockResult": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      }
+    },
+    "row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "values",
+        "closureEvidence"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^(R|D|P|S|X|Q|WD|DEC)-[0-9]{3}$"
+        },
+        "values": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "closureEvidence": {
+          "$ref": "#/$defs/closureEvidence"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "values": {
+                "contains": {
+                  "enum": [
+                    "PASS",
+                    "DEF-A"
+                  ]
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "closureEvidence": {
+                "properties": {
+                  "mobileImplementationRefs": {
+                    "minItems": 1
+                  },
+                  "testIds": {
+                    "minItems": 1
+                  },
+                  "iosEvidence": {
+                    "minItems": 1
+                  },
+                  "androidEvidence": {
+                    "minItems": 1
+                  },
+                  "owner": {
+                    "$ref": "#/$defs/nonEmptyString"
+                  },
+                  "sourceLockResult": {
+                    "const": "source-lock.json"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "values": {
+                "contains": {
+                  "const": "DEF-A"
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "closureEvidence": {
+                "properties": {
+                  "deviationDecisionRefs": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "heading",
+        "columns",
+        "rows"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "enum": [
+            "routes",
+            "documents",
+            "politicians",
+            "settings",
+            "crossCutting",
+            "qa",
+            "webDebt",
+            "initialDecisions"
+          ]
+        },
+        "heading": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "columns": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/row"
+          }
+        }
+      }
+    }
+  }
+}

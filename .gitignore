@@ -1,0 +1,45 @@
+.DS_Store
+
+# Dependencies and Expo local state
+node_modules/
+.expo/
+.expo-shared/
+expo-env.d.ts
+.kotlin/
+.metro-health-check*
+*.tsbuildinfo
+
+# Local environment files (keep examples)
+.env
+.env.*
+!.env.example
+
+# Generated output and test evidence
+dist/
+web-build/
+coverage/
+test-results/
+artifacts/
+playwright-report/
+
+# Native build output and credentials
+android/.gradle/
+android/app/build/
+ios/build/
+*.jks
+*.keystore
+*.p8
+*.p12
+*.mobileprovision
+*.key
+*.pem
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Generated native projects remain CNG output unless a later ADR says otherwise
+/ios/
+/android/

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "status": "PROPOSED_BLOCKED",
+  "auditedAt": "2026-08-09",
+  "reviewBy": "2026-09-09",
+  "packageLockSha256": "facafd3840933a118376d967b2b2e0756e8c85cd9c06e4a302ac0017c585efc8",
+  "releaseDisposition": "BLOCKED_PENDING_UPSTREAM_PATCH_OR_REVIEWED_EXPIRING_EXCEPTION",
+  "packages": {
+    "image-size": "1.2.1",
+    "uuid": "7.0.3",
+    "xcode": "3.0.1",
+    "metro": "0.84.4"
+  },
+  "advisories": [
+    {
+      "id": 1138808,
+      "package": "image-size",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-w3rx-r6r6-pgpr",
+      "exposure": "BUILD_TIME_METRO_ASSET_INSPECTION"
+    },
+    {
+      "id": 1138809,
+      "package": "image-size",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-5p2g-fcmc-qvqq",
+      "exposure": "BUILD_TIME_METRO_ASSET_INSPECTION"
+    },
+    {
+      "id": 1119441,
+      "package": "uuid",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-w5hq-g745-h8pq",
+      "exposure": "BUILD_TIME_XCODE_PROJECT_CONFIGURATION"
+    }
+  ]
+}

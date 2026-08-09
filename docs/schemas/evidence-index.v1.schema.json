@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aware-consumer.invalid/schemas/evidence-index.v1.schema.json",
+  "title": "Aware Consumer signed evidence index version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "kind",
+    "version",
+    "generatedAt",
+    "subject",
+    "materials",
+    "producer",
+    "sourceLockVerification",
+    "manifests",
+    "approvalRecords",
+    "summary"
+  ],
+  "properties": {
+    "$schema": { "const": "docs/schemas/evidence-index.v1.schema.json" },
+    "kind": { "const": "aware-consumer-evidence-index" },
+    "version": { "const": 1 },
+    "generatedAt": { "$ref": "#/$defs/nonEmpty" },
+    "subject": { "$ref": "#/$defs/subject" },
+    "materials": { "$ref": "#/$defs/materials" },
+    "producer": { "$ref": "#/$defs/producer" },
+    "sourceLockVerification": { "$ref": "#/$defs/sourceLockVerification" },
+    "manifests": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/manifestDescriptor" }
+    },
+    "approvalRecords": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/approvalRecord" }
+    },
+    "summary": { "$ref": "#/$defs/summary" }
+  },
+  "$defs": {
+    "nonEmpty": { "type": "string", "minLength": 1 },
+    "sha1": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "safePath": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*(?:/[A-Za-z0-9][A-Za-z0-9._-]*)*$"
+    },
+    "material": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": { "$ref": "#/$defs/safePath" },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "versionedMaterial": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "version", "sha256"],
+      "properties": {
+        "path": { "$ref": "#/$defs/safePath" },
+        "version": { "type": "integer" },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "commit", "tree", "ref", "worktree"],
+      "properties": {
+        "repository": { "const": "omid-ctrl/Aware-Consumer-Mobile" },
+        "commit": { "$ref": "#/$defs/sha1" },
+        "tree": { "$ref": "#/$defs/sha1" },
+        "ref": { "type": "string", "pattern": "^refs/[A-Za-z0-9._/-]+$" },
+        "worktree": { "const": "CLEAN" }
+      }
+    },
+    "materials": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dependencyLock", "sourceLock", "parityLedger", "evidencePolicy"],
+      "properties": {
+        "dependencyLock": { "$ref": "#/$defs/material" },
+        "sourceLock": { "$ref": "#/$defs/versionedMaterial" },
+        "parityLedger": { "$ref": "#/$defs/versionedMaterial" },
+        "evidencePolicy": { "$ref": "#/$defs/versionedMaterial" }
+      }
+    },
+    "producer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider",
+        "runId",
+        "runAttempt",
+        "event",
+        "workflow",
+        "workflowCommit",
+        "job",
+        "environment",
+        "startedAt",
+        "completedAt"
+      ],
+      "properties": {
+        "provider": { "const": "github-actions" },
+        "runId": { "type": "string", "pattern": "^[1-9][0-9]*$" },
+        "runAttempt": { "type": "integer" },
+        "event": { "$ref": "#/$defs/nonEmpty" },
+        "workflow": { "$ref": "#/$defs/nonEmpty" },
+        "workflowCommit": { "$ref": "#/$defs/sha1" },
+        "job": { "$ref": "#/$defs/nonEmpty" },
+        "environment": { "$ref": "#/$defs/nonEmpty" },
+        "startedAt": { "$ref": "#/$defs/nonEmpty" },
+        "completedAt": { "$ref": "#/$defs/nonEmpty" }
+      }
+    },
+    "sourceLockVerification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["outcome", "mode", "checkedAt", "resultPath", "resultSha256"],
+      "properties": {
+        "outcome": { "const": "PASS" },
+        "mode": { "const": "live-read-only-provisioned" },
+        "checkedAt": { "$ref": "#/$defs/nonEmpty" },
+        "resultPath": { "$ref": "#/$defs/safePath" },
+        "resultSha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "manifestDescriptor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "scope", "path", "sha256", "bytes"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "scope": { "type": "string", "enum": ["common", "ios", "android"] },
+        "path": { "$ref": "#/$defs/safePath" },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "bytes": { "type": "integer" }
+      }
+    },
+    "approvalRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "path", "sha256"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "kind": {
+          "type": "string",
+          "enum": ["coordinator", "platform", "visual", "accessibility", "security", "release"]
+        },
+        "path": { "$ref": "#/$defs/safePath" },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["outcome", "failed", "blocked", "inconclusive", "hiddenRetries"],
+      "properties": {
+        "outcome": { "const": "PASS" },
+        "failed": { "const": 0 },
+        "blocked": { "const": 0 },
+        "inconclusive": { "const": 0 },
+        "hiddenRetries": { "const": 0 }
+      }
+    }
+  }
+}

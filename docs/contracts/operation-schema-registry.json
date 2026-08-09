@@ -1,0 +1,296 @@
+{
+  "$schema": "../schemas/contracts/operation-schema-registry.v1.schema.json",
+  "registryVersion": 1,
+  "casePolicyVersion": 1,
+  "sourceIdentity": {
+    "sourceLockPath": "source-lock.json",
+    "sourceLockSha256": "f9a2e5f06f227ff082def76560f806c10d466467432d127e46e6f606f18edc1d",
+    "contractAuditPath": "docs/CONTRACT_SURFACE_AUDIT.md",
+    "contractAuditSha256": "e2ea76998c7e4f4a17f194e8a4910ee8b508e8850fcd40a9cace4063ea55df9c"
+  },
+  "casePolicy": [
+    {
+      "caseId": "success",
+      "caseClass": "POSITIVE"
+    },
+    {
+      "caseId": "nullable-legacy",
+      "caseClass": "POSITIVE"
+    },
+    {
+      "caseId": "malformed-request",
+      "caseClass": "NEGATIVE"
+    },
+    {
+      "caseId": "missing-auth",
+      "caseClass": "NEGATIVE"
+    },
+    {
+      "caseId": "expired-auth",
+      "caseClass": "NEGATIVE"
+    },
+    {
+      "caseId": "revoked-auth",
+      "caseClass": "NEGATIVE"
+    },
+    {
+      "caseId": "wrong-audience-auth",
+      "caseClass": "NEGATIVE"
+    },
+    {
+      "caseId": "wrong-user-idor",
+      "caseClass": "NEGATIVE"
+    },
+    {
+      "caseId": "forbidden-role-scope",
+      "caseClass": "NEGATIVE"
+    },
+    {
+      "caseId": "unknown-resource",
+      "caseClass": "NEGATIVE"
+    },
+    {
+      "caseId": "duplicate-conflict",
+      "caseClass": "NEGATIVE"
+    },
+    {
+      "caseId": "payload-boundary",
+      "caseClass": "NEGATIVE"
+    },
+    {
+      "caseId": "pagination-boundary",
+      "caseClass": "NEGATIVE"
+    },
+    {
+      "caseId": "rate-limit-retry-after",
+      "caseClass": "NEGATIVE"
+    },
+    {
+      "caseId": "timeout",
+      "caseClass": "NEGATIVE"
+    },
+    {
+      "caseId": "cancellation",
+      "caseClass": "NEGATIVE"
+    },
+    {
+      "caseId": "network-loss",
+      "caseClass": "NEGATIVE"
+    },
+    {
+      "caseId": "server-error",
+      "caseClass": "NEGATIVE"
+    },
+    {
+      "caseId": "malformed-json",
+      "caseClass": "NEGATIVE"
+    },
+    {
+      "caseId": "schema-drift",
+      "caseClass": "NEGATIVE"
+    },
+    {
+      "caseId": "no-origin",
+      "caseClass": "SECURITY"
+    },
+    {
+      "caseId": "redaction",
+      "caseClass": "SECURITY"
+    },
+    {
+      "caseId": "logout-user-switch-cancellation",
+      "caseClass": "LIFECYCLE"
+    }
+  ],
+  "families": [
+    {
+      "familyId": "CF-AUTH-001",
+      "surface": "Supabase Auth",
+      "blockerId": "BL-P0-004",
+      "evidenceManifestPath": null,
+      "inventoryGroups": [
+        {
+          "name": "email-sign-up",
+          "resolution": "UNRESOLVED",
+          "operationIds": []
+        },
+        {
+          "name": "email-sign-in",
+          "resolution": "UNRESOLVED",
+          "operationIds": []
+        },
+        {
+          "name": "oauth-pkce",
+          "resolution": "UNRESOLVED",
+          "operationIds": []
+        },
+        {
+          "name": "password-recovery",
+          "resolution": "UNRESOLVED",
+          "operationIds": []
+        },
+        {
+          "name": "refresh",
+          "resolution": "UNRESOLVED",
+          "operationIds": []
+        },
+        {
+          "name": "logout",
+          "resolution": "UNRESOLVED",
+          "operationIds": []
+        }
+      ]
+    },
+    {
+      "familyId": "CF-DATA-001",
+      "surface": "Supabase PostgREST and RPC",
+      "blockerId": "BL-P0-007",
+      "evidenceManifestPath": null,
+      "inventoryGroups": [
+        {
+          "name": "profile",
+          "resolution": "UNRESOLVED",
+          "operationIds": []
+        },
+        {
+          "name": "onboarding",
+          "resolution": "UNRESOLVED",
+          "operationIds": []
+        },
+        {
+          "name": "zip-lookup",
+          "resolution": "UNRESOLVED",
+          "operationIds": []
+        },
+        {
+          "name": "settings",
+          "resolution": "UNRESOLVED",
+          "operationIds": []
+        },
+        {
+          "name": "visibility",
+          "resolution": "UNRESOLVED",
+          "operationIds": []
+        },
+        {
+          "name": "tracking",
+          "resolution": "UNRESOLVED",
+          "operationIds": []
+        }
+      ]
+    },
+    {
+      "familyId": "CF-EDGE-001",
+      "surface": "Supabase Edge Functions",
+      "blockerId": "BL-P0-007",
+      "evidenceManifestPath": null,
+      "inventoryGroups": [
+        {
+          "name": "feeds",
+          "resolution": "UNRESOLVED",
+          "operationIds": []
+        },
+        {
+          "name": "documents",
+          "resolution": "UNRESOLVED",
+          "operationIds": []
+        },
+        {
+          "name": "politicians",
+          "resolution": "UNRESOLVED",
+          "operationIds": []
+        },
+        {
+          "name": "search",
+          "resolution": "UNRESOLVED",
+          "operationIds": []
+        },
+        {
+          "name": "tracking",
+          "resolution": "UNRESOLVED",
+          "operationIds": []
+        },
+        {
+          "name": "rankings",
+          "resolution": "UNRESOLVED",
+          "operationIds": []
+        },
+        {
+          "name": "account-deletion",
+          "resolution": "UNRESOLVED",
+          "operationIds": []
+        }
+      ]
+    },
+    {
+      "familyId": "CF-STORAGE-001",
+      "surface": "Supabase Storage",
+      "blockerId": "BL-P0-007",
+      "evidenceManifestPath": null,
+      "inventoryGroups": [
+        {
+          "name": "avatar-upload",
+          "resolution": "UNRESOLVED",
+          "operationIds": []
+        },
+        {
+          "name": "avatar-read",
+          "resolution": "UNRESOLVED",
+          "operationIds": []
+        },
+        {
+          "name": "avatar-delete",
+          "resolution": "UNRESOLVED",
+          "operationIds": []
+        }
+      ]
+    },
+    {
+      "familyId": "CF-REALTIME-001",
+      "surface": "Supabase Realtime",
+      "blockerId": "BL-P0-007",
+      "evidenceManifestPath": null,
+      "inventoryGroups": [
+        {
+          "name": "personal-analysis-completion",
+          "resolution": "UNRESOLVED",
+          "operationIds": []
+        },
+        {
+          "name": "contact-email-completion",
+          "resolution": "UNRESOLVED",
+          "operationIds": []
+        }
+      ]
+    },
+    {
+      "familyId": "CF-FASTAPI-001",
+      "surface": "FastAPI user routes",
+      "blockerId": "BL-P0-007",
+      "evidenceManifestPath": null,
+      "inventoryGroups": [
+        {
+          "name": "personal-analysis",
+          "resolution": "UNRESOLVED",
+          "operationIds": []
+        },
+        {
+          "name": "contact-reasons",
+          "resolution": "UNRESOLVED",
+          "operationIds": []
+        },
+        {
+          "name": "contact-email",
+          "resolution": "UNRESOLVED",
+          "operationIds": []
+        },
+        {
+          "name": "impact-and-vote-helpers",
+          "resolution": "UNRESOLVED",
+          "operationIds": []
+        }
+      ]
+    }
+  ],
+  "operations": []
+}

@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aware-consumer.invalid/schemas/evidence-trust-policy.v1.schema.json",
+  "title": "Aware Consumer evidence trust policy version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "kind",
+    "version",
+    "status",
+    "subject",
+    "attestation",
+    "sourceLock",
+    "evidence",
+    "readinessBlockers"
+  ],
+  "properties": {
+    "$schema": { "const": "../schemas/evidence-trust-policy.v1.schema.json" },
+    "kind": { "const": "aware-consumer-evidence-trust-policy" },
+    "version": { "const": 1 },
+    "status": { "type": "string", "enum": ["PROPOSED_BLOCKED", "ACTIVE"] },
+    "subject": { "$ref": "#/$defs/subject" },
+    "attestation": { "$ref": "#/$defs/attestation" },
+    "sourceLock": { "$ref": "#/$defs/sourceLock" },
+    "evidence": { "$ref": "#/$defs/evidence" },
+    "readinessBlockers": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/blocker" }
+    }
+  },
+  "$defs": {
+    "sha1": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "nullableNonEmpty": { "type": ["string", "null"], "minLength": 1 },
+    "stringList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["selector", "repository", "remote", "gitObjectFormat"],
+      "properties": {
+        "selector": { "const": "SELF" },
+        "repository": { "const": "omid-ctrl/Aware-Consumer-Mobile" },
+        "remote": { "const": "https://github.com/omid-ctrl/Aware-Consumer-Mobile.git" },
+        "gitObjectFormat": { "const": "sha1" }
+      }
+    },
+    "verifier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["command", "version", "sha256ByPlatform"],
+      "properties": {
+        "command": { "$ref": "#/$defs/nullableNonEmpty" },
+        "version": { "$ref": "#/$defs/nullableNonEmpty" },
+        "sha256ByPlatform": {
+          "type": "object",
+          "additionalProperties": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        }
+      }
+    },
+    "attestation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider",
+        "predicateType",
+        "bundleFileName",
+        "trustedRootMode",
+        "signerRepository",
+        "signerWorkflow",
+        "signerWorkflowCommit",
+        "protectedEnvironment",
+        "allowedEvents",
+        "allowedRefs",
+        "requireTransparencyLog",
+        "verifier"
+      ],
+      "properties": {
+        "provider": { "const": "github-artifact-attestations" },
+        "predicateType": { "const": "https://awareconsumer.app/attestations/evidence-index/v1" },
+        "bundleFileName": { "const": "evidence-index.attestation.jsonl" },
+        "trustedRootMode": { "const": "ONLINE" },
+        "signerRepository": { "$ref": "#/$defs/nullableNonEmpty" },
+        "signerWorkflow": { "$ref": "#/$defs/nullableNonEmpty" },
+        "signerWorkflowCommit": { "type": ["string", "null"], "pattern": "^[0-9a-f]{40}$" },
+        "protectedEnvironment": { "$ref": "#/$defs/nullableNonEmpty" },
+        "allowedEvents": { "$ref": "#/$defs/stringList" },
+        "allowedRefs": { "$ref": "#/$defs/stringList" },
+        "requireTransparencyLog": { "type": ["boolean", "null"] },
+        "verifier": { "$ref": "#/$defs/verifier" }
+      }
+    },
+    "sourceLock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "version", "requireLivePass", "provisioning"],
+      "properties": {
+        "path": { "const": "source-lock.json" },
+        "version": { "const": 2 },
+        "requireLivePass": { "const": true },
+        "provisioning": { "type": "string", "enum": ["BLOCKED", "AUTHORIZED_READ_ONLY"] }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rootPattern",
+        "canonicalJson",
+        "digestAlgorithm",
+        "requireCleanTrackedWorktree",
+        "requireAttestedIndex"
+      ],
+      "properties": {
+        "rootPattern": { "const": "artifacts/<SELF>/evidence-index.json" },
+        "canonicalJson": { "const": "AWARE-CANONICAL-JSON-1" },
+        "digestAlgorithm": { "const": "sha256" },
+        "requireCleanTrackedWorktree": { "const": true },
+        "requireAttestedIndex": { "const": true }
+      }
+    },
+    "blocker": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "status", "reason"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^EV-TRUST-[0-9]{3}_[A-Z0-9_]+$" },
+        "status": { "type": "string", "enum": ["OPEN", "CLOSED"] },
+        "reason": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

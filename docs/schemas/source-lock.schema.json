@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aware-consumer.local/schemas/source-lock.schema.json",
+  "title": "Aware Consumer immutable source lock",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "version",
+    "auditedAt",
+    "statusFormat",
+    "untrackedFiles",
+    "deploymentContractRevision",
+    "repositories"
+  ],
+  "properties": {
+    "$schema": { "const": "./docs/schemas/source-lock.schema.json" },
+    "version": { "const": 2 },
+    "auditedAt": { "type": "string", "format": "date-time" },
+    "statusFormat": { "const": "porcelain-v1" },
+    "untrackedFiles": { "const": "all" },
+    "deploymentContractRevision": {
+      "type": ["string", "null"],
+      "minLength": 1
+    },
+    "repositories": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "allOf": [
+        {
+          "contains": {
+            "type": "object",
+            "required": ["id"],
+            "properties": { "id": { "const": "frontend" } }
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "type": "object",
+            "required": ["id"],
+            "properties": { "id": { "const": "backend" } }
+          },
+          "minContains": 1,
+          "maxContains": 1
+        }
+      ],
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "role",
+          "path",
+          "branch",
+          "commit",
+          "allowedStatusLines",
+          "allowedFileFingerprints"
+        ],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "role": { "type": "string", "minLength": 1 },
+          "path": { "type": "string", "pattern": "^/" },
+          "branch": { "type": "string", "minLength": 1 },
+          "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+          "allowedStatusLines": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^(?: M|\\?\\?) [^\\n]+$"
+            },
+            "uniqueItems": true
+          },
+          "allowedFileFingerprints": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["path", "sha256"],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\).+$"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

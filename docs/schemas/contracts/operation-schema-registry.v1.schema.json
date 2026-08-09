@@ -1,0 +1,398 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aware-consumer.invalid/schemas/contracts/operation-schema-registry.v1.schema.json",
+  "title": "Aware Consumer contract operation registry v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "registryVersion",
+    "casePolicyVersion",
+    "sourceIdentity",
+    "casePolicy",
+    "families",
+    "operations"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "../schemas/contracts/operation-schema-registry.v1.schema.json"
+    },
+    "registryVersion": {
+      "const": 1
+    },
+    "casePolicyVersion": {
+      "const": 1
+    },
+    "sourceIdentity": {
+      "$ref": "#/$defs/sourceIdentity"
+    },
+    "casePolicy": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/casePolicyEntry"
+      }
+    },
+    "families": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/family"
+      }
+    },
+    "operations": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/operation"
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "portablePath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?:(?!\\.{1,2}(?:/|$))[A-Za-z0-9._-]+/)+(?!\\.{1,2}$)[A-Za-z0-9._-]+$"
+    },
+    "familyId": {
+      "type": "string",
+      "pattern": "^CF-[A-Z]+-[0-9]{3}$"
+    },
+    "blockerId": {
+      "type": "string",
+      "pattern": "^BL-P0-[0-9]{3}$"
+    },
+    "operationId": {
+      "type": "string",
+      "pattern": "^OP-[A-Z0-9][A-Z0-9._-]{2,127}$"
+    },
+    "caseClass": {
+      "type": "string",
+      "enum": [
+        "POSITIVE",
+        "NEGATIVE",
+        "SECURITY",
+        "LIFECYCLE"
+      ]
+    },
+    "sourceIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceLockPath",
+        "sourceLockSha256",
+        "contractAuditPath",
+        "contractAuditSha256"
+      ],
+      "properties": {
+        "sourceLockPath": {
+          "const": "source-lock.json"
+        },
+        "sourceLockSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "contractAuditPath": {
+          "const": "docs/CONTRACT_SURFACE_AUDIT.md"
+        },
+        "contractAuditSha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "casePolicyEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "caseId",
+        "caseClass"
+      ],
+      "properties": {
+        "caseId": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "caseClass": {
+          "$ref": "#/$defs/caseClass"
+        }
+      }
+    },
+    "family": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "familyId",
+        "surface",
+        "blockerId",
+        "evidenceManifestPath",
+        "inventoryGroups"
+      ],
+      "properties": {
+        "familyId": {
+          "$ref": "#/$defs/familyId"
+        },
+        "surface": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "blockerId": {
+          "$ref": "#/$defs/blockerId"
+        },
+        "evidenceManifestPath": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^(?:tests/contracts/fixtures|artifacts|test-results)/"
+        },
+        "inventoryGroups": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/inventoryGroup"
+          }
+        }
+      }
+    },
+    "inventoryGroup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "resolution",
+        "operationIds"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "resolution": {
+          "type": "string",
+          "enum": [
+            "UNRESOLVED",
+            "RESOLVED"
+          ]
+        },
+        "operationIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/operationId"
+          }
+        }
+      }
+    },
+    "operation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "operationId",
+        "familyId",
+        "inventoryGroup",
+        "state",
+        "transport",
+        "endpointIdentity",
+        "access",
+        "sideEffect",
+        "operationSchemaVersion",
+        "schemaBundle",
+        "authority",
+        "coverage"
+      ],
+      "properties": {
+        "operationId": {
+          "$ref": "#/$defs/operationId"
+        },
+        "familyId": {
+          "$ref": "#/$defs/familyId"
+        },
+        "inventoryGroup": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "TARGET_APPROVED",
+            "STAGING_VERIFIED",
+            "DEPLOYED_VERIFIED"
+          ]
+        },
+        "transport": {
+          "type": "string",
+          "enum": [
+            "SUPABASE_AUTH",
+            "POSTGREST",
+            "RPC",
+            "EDGE",
+            "STORAGE",
+            "REALTIME",
+            "FASTAPI"
+          ]
+        },
+        "endpointIdentity": {
+          "$ref": "#/$defs/endpointIdentity"
+        },
+        "access": {
+          "type": "string",
+          "enum": [
+            "PUBLIC",
+            "OPTIONAL_USER",
+            "USER"
+          ]
+        },
+        "sideEffect": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "IDEMPOTENT_WRITE",
+            "MUTATING",
+            "DESTRUCTIVE",
+            "COST_INCURRING"
+          ]
+        },
+        "operationSchemaVersion": {
+          "type": "integer"
+        },
+        "schemaBundle": {
+          "$ref": "#/$defs/fileDigest"
+        },
+        "authority": {
+          "$ref": "#/$defs/authority"
+        },
+        "coverage": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/coverage"
+          }
+        }
+      }
+    },
+    "endpointIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "service",
+        "methodOrEvent",
+        "publicPathOrName"
+      ],
+      "properties": {
+        "service": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "methodOrEvent": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "publicPathOrName": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "fileDigest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/portablePath"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "level",
+        "approval",
+        "environmentId",
+        "deploymentRevision",
+        "attestationPolicyId"
+      ],
+      "properties": {
+        "level": {
+          "type": "string",
+          "enum": [
+            "TARGET_APPROVED",
+            "STAGING_VERIFIED",
+            "DEPLOYED_VERIFIED"
+          ]
+        },
+        "approval": {
+          "$ref": "#/$defs/fileDigest"
+        },
+        "environmentId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "deploymentRevision": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "attestationPolicyId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "caseId",
+        "caseClass",
+        "disposition",
+        "blockerId"
+      ],
+      "properties": {
+        "caseId": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "caseClass": {
+          "$ref": "#/$defs/caseClass"
+        },
+        "disposition": {
+          "type": "string",
+          "enum": [
+            "REQUIRED",
+            "BLOCKED"
+          ]
+        },
+        "blockerId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^BL-P0-[0-9]{3}$"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,246 @@
+name: Phase 0 portable verification
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase0-portable-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  portable:
+    name: Portable checks (not immutable-source proof)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      AWARE_CI_PORTABLE: "1"
+      PHASE0_REPORT_DIR: test-results/phase0-portable
+
+    steps:
+      - name: Check out the mobile repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Use the ADR-001 Node version
+        uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version: 22.23.1
+          check-latest: false
+
+      - name: Record portable-check context
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(node --version)" = "v22.23.1"
+          test -f source-lock.json
+          git rev-parse --verify HEAD
+          mkdir -p "$PHASE0_REPORT_DIR"
+
+          node --input-type=module > "$PHASE0_REPORT_DIR/context.json" <<'NODE'
+          const context = {
+            schemaVersion: 1,
+            scope: 'portable-phase0-preparation',
+            repository: process.env.GITHUB_REPOSITORY,
+            workflowSha: process.env.GITHUB_SHA,
+            runId: process.env.GITHUB_RUN_ID,
+            runAttempt: process.env.GITHUB_RUN_ATTEMPT,
+            node: process.version,
+            immutableSourceLock: {
+              status: 'BLOCKED',
+              reason: 'Exact immutable source trees are not provisioned as authorized read-only inputs.'
+            },
+            phase0Ready: false
+          };
+          process.stdout.write(`${JSON.stringify(context, null, 2)}\n`);
+          NODE
+
+      - name: Check JavaScript syntax and JSON parsing
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          mapfile -d '' javascript_files < <(
+            find scripts tests -type f -name '*.mjs' -print0 | sort -z
+          )
+          test "${#javascript_files[@]}" -gt 0
+          for javascript_file in "${javascript_files[@]}"; do
+            node --check "$javascript_file"
+          done
+
+          mapfile -d '' json_files < <(
+            find . -path './.git' -prune -o -type f -name '*.json' -print0 | sort -z
+          )
+          test "${#json_files[@]}" -gt 0
+          for json_file in "${json_files[@]}"; do
+            node -e \
+              'JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8"))' \
+              "$json_file"
+          done
+
+          printf '%s\n' 'PASS syntax and JSON parsing' \
+            > "$PHASE0_REPORT_DIR/static-checks.txt"
+
+      - name: Validate the source-lock definition only
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/verify-source-lock.mjs --schema-only --json \
+            > "$PHASE0_REPORT_DIR/source-lock-schema-only.json"
+          cat "$PHASE0_REPORT_DIR/source-lock-schema-only.json"
+          node -e \
+            'const { createHash } = require("node:crypto"); const { readFileSync, realpathSync } = require("node:fs"); const { resolve } = require("node:path"); const report = JSON.parse(readFileSync(process.argv[1], "utf8")); const lockPath = realpathSync(resolve(process.env.GITHUB_WORKSPACE, "source-lock.json")); const lockSha256 = createHash("sha256").update(readFileSync(lockPath)).digest("hex"); if (report.mode !== "schema-only" || report.definitionValid !== true || report.sourceLockVerified !== false || report.fullVerificationStatus !== "BLOCKED" || report.inputMode !== "canonical-file" || report.lockFilePath !== lockPath || report.lockFileSha256 !== lockSha256) throw new Error("Source-lock schema-only report made an invalid scope or provenance claim");' \
+            "$PHASE0_REPORT_DIR/source-lock-schema-only.json"
+
+      - name: Run every portable unit suite
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$AWARE_CI_PORTABLE" = "1"
+          mapfile -d '' test_files < <(
+            find tests -type f -name '*.test.mjs' -print0 | sort -z
+          )
+          test "${#test_files[@]}" -gt 0
+          node --test --test-reporter=tap "${test_files[@]}" \
+            | tee "$PHASE0_REPORT_DIR/unit-tests.tap"
+          node -e \
+            'const { readFileSync } = require("node:fs"); const tap = readFileSync(process.argv[1], "utf8"); const value = (key) => Number(tap.match(new RegExp(`^# ${key} (\\d+)$`, "m"))?.[1]); const names = [...tap.matchAll(/^# Subtest: (.+)$/gm)].map((match) => match[1]); const grammar = /^(?:R|D|P|S|X|Q|WD|DEC)-[0-9]{3}-(?:U|C|R|K|E|V|A|P|S|D)-[0-9]{3}(?:_[a-z0-9]+(?:_[a-z0-9]+)*)?$/; if (value("tests") !== 243 || value("suites") !== 0 || value("pass") !== 238 || value("fail") !== 0 || value("cancelled") !== 0 || value("skipped") !== 5 || value("todo") !== 0 || names.length !== 243 || new Set(names).size !== 243 || names.some((name) => !grammar.test(name))) throw new Error("Portable unit inventory, result counts, uniqueness, or governed test-ID grammar drifted");' \
+            "$PHASE0_REPORT_DIR/unit-tests.tap"
+
+      - name: Validate the parity ledger in portable CI
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/verify-parity-ledger.mjs --json \
+            > "$PHASE0_REPORT_DIR/parity-ledger.json"
+          cat "$PHASE0_REPORT_DIR/parity-ledger.json"
+          node -e \
+            'const report = JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8")); if (report.ok !== true) throw new Error("Parity-ledger validation did not pass");' \
+            "$PHASE0_REPORT_DIR/parity-ledger.json"
+
+      - name: Validate the Phase 0 baseline in portable mode
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/verify-phase0-baseline.mjs --portable \
+            > "$PHASE0_REPORT_DIR/phase0-portable.json"
+          cat "$PHASE0_REPORT_DIR/phase0-portable.json"
+          node -e \
+            'const { createHash } = require("node:crypto"); const { readFileSync, realpathSync } = require("node:fs"); const { resolve } = require("node:path"); const report = JSON.parse(readFileSync(process.argv[1], "utf8")); const lockPath = realpathSync(resolve(process.env.GITHUB_WORKSPACE, "source-lock.json")); const lockSha256 = createHash("sha256").update(readFileSync(lockPath)).digest("hex"); if (report.portableChecksPassed !== true || report.phase0Ready !== false || report.sourceLockVerified !== false || report.externalEvidenceVerified !== false || report.fullVerificationStatus !== "BLOCKED" || report.sourceLockFilePath !== lockPath || report.sourceLockFileSha256 !== lockSha256) throw new Error("Portable Phase 0 report made an invalid scope or provenance claim");' \
+            "$PHASE0_REPORT_DIR/phase0-portable.json"
+
+      - name: Evaluate the Phase 0 exit gate in portable mode
+        shell: bash
+        run: |
+          set -euo pipefail
+          exit_report="$PHASE0_REPORT_DIR/phase0-exit-portable.json"
+          node scripts/verify-phase0-exit.mjs --portable > "$exit_report"
+          cat "$exit_report"
+          node -e \
+            'const { createHash } = require("node:crypto"); const { readFileSync, realpathSync } = require("node:fs"); const { isAbsolute, resolve, sep } = require("node:path"); const report = JSON.parse(readFileSync(process.argv[1], "utf8")); const workspace = realpathSync(process.env.GITHUB_WORKSPACE); const workspacePrefix = `${workspace}${sep}`; const lockPath = realpathSync(resolve(workspace, "source-lock.json")); const lockSha256 = createHash("sha256").update(readFileSync(lockPath)).digest("hex"); const expectedCriterionIds = ["P0-EXIT-001", "P0-EXIT-002", "P0-EXIT-003", "P0-EXIT-004", "P0-EXIT-005", "P0-EXIT-006", "P0-EXIT-007"]; const expectedCriterionSatisfaction = [false, true, true, false, false, false, false]; const expectedUnmetCriteria = ["P0-EXIT-001", "P0-EXIT-004", "P0-EXIT-005", "P0-EXIT-006", "P0-EXIT-007"]; const expectedInputLabels = ["phase0-exit-record", "phase0-exit-schema", "phase0-baseline", "backend-security-release-checklist", "phase0-readiness", "ADR-001", "ADR-002", "ADR-003", "ADR-004", "ADR-005", "ADR-006", "ADR-007", "ADR-008", "ADR-009", "ADR-010"]; const provenance = report.inputProvenance; const provenanceValid = Array.isArray(provenance) && provenance.length === 15 && new Set(provenance.map((entry) => entry.label)).size === 15 && JSON.stringify(provenance.map((entry) => entry.label)) === JSON.stringify(expectedInputLabels) && provenance.every((entry) => typeof entry.path === "string" && isAbsolute(entry.path) && entry.path.startsWith(workspacePrefix) && realpathSync(entry.path) === entry.path && /^[0-9a-f]{64}$/.test(entry.sha256) && createHash("sha256").update(readFileSync(entry.path)).digest("hex") === entry.sha256); if (report.ok !== true || report.evaluatorValid !== true || report.productionInvocationTrusted !== true || report.mode !== "portable" || report.phase0ExitReady !== false || report.modeledPhase0ExitReady !== false || report.status !== "BLOCKED" || report.sourceLockVerified !== false || report.fullVerificationStatus !== "BLOCKED" || report.preparationArtifactValid !== true || report.preparationSemanticLocksRemain !== true || report.toolchainDefinitionValid !== true || report.toolchainLocalArtifactsVerified !== false || report.androidToolchainOperatorBlocked !== true || JSON.stringify(report.criteria?.map((criterion) => criterion.id)) !== JSON.stringify(expectedCriterionIds) || JSON.stringify(report.criteria?.map((criterion) => criterion.satisfied)) !== JSON.stringify(expectedCriterionSatisfaction) || JSON.stringify(report.unmetCriteria) !== JSON.stringify(expectedUnmetCriteria) || report.sourceLockFilePath !== lockPath || report.sourceLockFileSha256 !== lockSha256 || !provenanceValid) throw new Error("Portable Phase 0 exit report made an invalid readiness, scope, criterion, toolchain, or canonical input provenance claim");' \
+            "$exit_report"
+
+      - name: Validate the Phase 0 toolchain definition in portable mode
+        shell: bash
+        run: |
+          set -euo pipefail
+          validator='scripts/toolchains/verify-phase0-toolchains.mjs'
+          report="$PHASE0_REPORT_DIR/toolchain-portable.json"
+          test -f "$validator"
+          node "$validator" --portable > "$report"
+          cat "$report"
+          node -e \
+            'const report = JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8")); const expectedReadiness = { node: false, npm: false, jdk: false, maestro: false }; if (report.ok !== true || report.definitionValid !== true || report.mode !== "portable" || report.status !== "BLOCKED" || report.fullVerificationStatus !== "BLOCKED" || report.phase0ToolchainBaselineReady !== false || report.artifactValid !== null || report.localArtifactsVerified !== false || JSON.stringify(report.independentlyReady) !== JSON.stringify(expectedReadiness) || report.androidSdkReady !== false || report.operatorBlocked !== true || report.blockerKind !== "ANDROID_SDK_LICENSE_ACCEPTANCE_REQUIRED" || report.androidComponentCount !== 6) throw new Error("Portable toolchain report made an invalid definition, artifact, local readiness, Android, or full-verification claim");' \
+            "$report"
+
+      - name: Validate the unresolved contract registry
+        shell: bash
+        run: |
+          set -euo pipefail
+          validator='scripts/contracts/verify-contract-evidence.mjs'
+          report="$PHASE0_REPORT_DIR/contract-evidence.json"
+          test -f "$validator"
+          node "$validator" > "$report"
+          cat "$report"
+          node -e \
+            'const report = JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8")); if (report.ok !== true || report.artifactValid !== true || report.status !== "BLOCKED" || report.readiness !== "BLOCKED" || report.contractReady !== false || report.familyCount !== 6 || report.inventoryGroupCount !== 28 || report.unresolvedInventoryGroupCount !== 28 || report.operationCount !== 0 || !Array.isArray(report.blockers) || report.blockers.length === 0) throw new Error("Contract registry did not preserve the expected unresolved boundary");' \
+            "$report"
+
+      - name: Confirm evidence trust readiness remains blocked
+        shell: bash
+        run: |
+          set -euo pipefail
+          validator='scripts/evidence/verify-evidence-readiness.mjs'
+          report="$PHASE0_REPORT_DIR/evidence-readiness.json"
+          test -f "$validator"
+          set +e
+          node "$validator" --json > "$report"
+          validator_exit=$?
+          set -e
+
+          cat "$report"
+          test "$validator_exit" -eq 1
+          node -e \
+            'const { resolve } = require("node:path"); const report = JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8")); const expectedIndex = resolve(process.env.GITHUB_WORKSPACE, "artifacts", process.env.GITHUB_SHA, "evidence-index.json"); if (report.ok !== false || report.status !== "BLOCKED" || report.policyStatus !== "PROPOSED_BLOCKED" || report.subject?.selector !== "SELF" || report.subject?.commit !== process.env.GITHUB_SHA || !/^[0-9a-f]{40}$/.test(report.subject?.tree ?? "") || report.indexPath !== expectedIndex || !Array.isArray(report.blockers) || report.blockers.length === 0) throw new Error("Evidence readiness did not preserve the expected blocked trust boundary");' \
+            "$report"
+
+      - name: Confirm portable checks did not mutate tracked content
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --exit-code
+          test -z "$(git status --porcelain=v1 --untracked-files=all)"
+
+      - name: Summarize the scoped result
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo '## Phase 0 portable verification'
+            echo
+            echo '| Gate | Result | Meaning |'
+            echo '| --- | --- | --- |'
+            echo '| Portable mobile-repository checks | ${{ job.status }} | Schema, syntax, unit, parity, Phase 0 exit, and toolchain-definition checks only |'
+            echo '| Full immutable-source lock | **BLOCKED** | Exact source trees are not provisioned read-only in hosted CI |'
+            echo '| Phase 0 readiness | **BLOCKED** | A portable result cannot satisfy the Phase 0 exit gate |'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the portable report
+        if: always()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: phase0-portable-${{ github.run_id }}-${{ github.run_attempt }}
+          path: test-results/phase0-portable/
+          if-no-files-found: error
+          retention-days: 30
+
+  immutable-source-lock:
+    name: Immutable source lock - BLOCKED
+    needs:
+      - portable
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+
+    steps:
+      - name: Report unavailable required gate
+        shell: bash
+        run: |
+          {
+            echo '## Immutable source lock: BLOCKED'
+            echo
+            echo 'Hosted CI does not have the two exact immutable source trees,'
+            echo 'including the approved non-clean frontend files, mounted read-only.'
+            echo 'Portable schema and negative tests are not immutable-source proof.'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          echo '::error title=Immutable source lock BLOCKED::Authorized read-only source provisioning or an approved path-remapping contract is required.'
+          exit 1

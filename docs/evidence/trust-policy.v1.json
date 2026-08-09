@@ -1,0 +1,70 @@
+{
+  "$schema": "../schemas/evidence-trust-policy.v1.schema.json",
+  "attestation": {
+    "allowedEvents": [],
+    "allowedRefs": [],
+    "bundleFileName": "evidence-index.attestation.jsonl",
+    "predicateType": "https://awareconsumer.app/attestations/evidence-index/v1",
+    "protectedEnvironment": null,
+    "provider": "github-artifact-attestations",
+    "requireTransparencyLog": null,
+    "signerRepository": null,
+    "signerWorkflow": null,
+    "signerWorkflowCommit": null,
+    "trustedRootMode": "ONLINE",
+    "verifier": {
+      "command": null,
+      "sha256ByPlatform": {},
+      "version": null
+    }
+  },
+  "evidence": {
+    "canonicalJson": "AWARE-CANONICAL-JSON-1",
+    "digestAlgorithm": "sha256",
+    "requireAttestedIndex": true,
+    "requireCleanTrackedWorktree": true,
+    "rootPattern": "artifacts/<SELF>/evidence-index.json"
+  },
+  "kind": "aware-consumer-evidence-trust-policy",
+  "readinessBlockers": [
+    {
+      "id": "EV-TRUST-001_NO_INITIAL_COMMIT",
+      "reason": "The mobile repository has no reviewed initial commit, so SELF cannot resolve to a trustable subject.",
+      "status": "OPEN"
+    },
+    {
+      "id": "EV-TRUST-002_SIGNER_UNSET",
+      "reason": "No protected reusable signer workflow, exact signer commit, environment, ref policy, or pinned verifier is authorized.",
+      "status": "OPEN"
+    },
+    {
+      "id": "EV-TRUST-003_SOURCE_PROVISIONING_UNAUTHORIZED",
+      "reason": "Hosted CI has no authorized read-only provisioning of both exact immutable source trees.",
+      "status": "OPEN"
+    },
+    {
+      "id": "EV-TRUST-004_ATTESTATION_CANARY_MISSING",
+      "reason": "No real trusted-workflow attestation canary has been generated and independently verified.",
+      "status": "OPEN"
+    },
+    {
+      "id": "EV-TRUST-005_SEMANTIC_VALIDATOR_INCOMPLETE",
+      "reason": "Structural cross-field checks are implemented, but trusted adapters for raw test output, platform build inspection, contract fixture payloads, sanitization and redaction scanners, release exclusions, review provenance, and ADR-011 source provisioning remain unimplemented and fail closed.",
+      "status": "OPEN"
+    }
+  ],
+  "sourceLock": {
+    "path": "source-lock.json",
+    "provisioning": "BLOCKED",
+    "requireLivePass": true,
+    "version": 2
+  },
+  "status": "PROPOSED_BLOCKED",
+  "subject": {
+    "gitObjectFormat": "sha1",
+    "remote": "https://github.com/omid-ctrl/Aware-Consumer-Mobile.git",
+    "repository": "omid-ctrl/Aware-Consumer-Mobile",
+    "selector": "SELF"
+  },
+  "version": 1
+}

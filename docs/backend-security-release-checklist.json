@@ -1,0 +1,228 @@
+{
+  "$schema": "schemas/backend-security-release-checklist.schema.json",
+  "version": 1,
+  "kind": "aware-consumer-backend-security-release-checklist",
+  "auditDate": "2026-08-09",
+  "overallStatus": "BLOCKED_UNVERIFIED",
+  "namedBackendOwner": null,
+  "separateAuthorization": {
+    "status": "NOT_AUTHORIZED",
+    "reference": null
+  },
+  "authorizedStagingRevision": null,
+  "backlogSnapshot": {
+    "reportedTotal": 128,
+    "p0": 27,
+    "p1": 57,
+    "source": "frontend BACKEND_LAUNCH_BACKLOG.md at the frozen 2026-08-09 source baseline",
+    "deployedStateVerified": false
+  },
+  "evidenceRequirements": [
+    {
+      "id": "BE-01",
+      "requirement": "Named backend owner, separate authorization reference, environment owner, source commit, deployed revision, and capture timestamp."
+    },
+    {
+      "id": "BE-02",
+      "requirement": "Deployed route, function, configuration, migration, schema, and policy inventory reconciled to the named revision."
+    },
+    {
+      "id": "BE-03",
+      "requirement": "Reproducible sanitized test report with commands, tool versions, environment identity, timestamps, exit results, and artifact hashes."
+    },
+    {
+      "id": "BE-04",
+      "requirement": "Negative authorization matrix covering anonymous, wrong-user, expired or revoked token, malformed identity, insufficient role, RLS, IDOR, and fail-closed secret or configuration behavior."
+    },
+    {
+      "id": "BE-05",
+      "requirement": "Async durability matrix covering opaque job identity, no queued bearer token, idempotency, acknowledgement, retry, dead letter, queryable status, duplicate delivery, restart, timeout, and observability."
+    },
+    {
+      "id": "BE-06",
+      "requirement": "Disposable-user deletion proof across Auth, current user-linked tables, storage, jobs, analytics or processor obligations, and server-side Sign in with Apple token revocation when enabled."
+    },
+    {
+      "id": "BE-07",
+      "requirement": "Versioned request, response, event, and stable-error contracts plus compatibility policy and positive or negative sanitized captures for every mobile-callable operation."
+    },
+    {
+      "id": "BE-08",
+      "requirement": "Payload, timeout, rate-limit, cost, cancellation, 429, 5xx, and abuse-control results for every mobile-callable expensive operation."
+    },
+    {
+      "id": "BE-09",
+      "requirement": "Clean migration and reset proof plus a deployment-drift report for the named disposable environment."
+    },
+    {
+      "id": "BE-10",
+      "requirement": "Independent backend security review naming residual findings and confirming no open release-applicable P0 or P1 or reachable critical or high issue."
+    },
+    {
+      "id": "BE-11",
+      "requirement": "Sanitized credential-exposure inventory and rotation or revocation proof for any worker, partner, admin, provider, or service credential that was exposed or could have entered a client or log."
+    },
+    {
+      "id": "BE-12",
+      "requirement": "Accepted ADR and parity-ledger mapping proving an excluded capability is absent or fail-closed in source, configuration, navigation, binary, and release metadata."
+    }
+  ],
+  "items": [
+    {
+      "id": "BSR-001",
+      "stopShipGate": "/kg and other privileged admin or write surfaces authenticate and authorize every operation and fail closed.",
+      "affectedContractIds": ["AC-PRV-002"],
+      "affectedLedgerIds": ["X-021", "X-027"],
+      "backendOwner": null,
+      "mobileGateOwner": "mobile-primary",
+      "authorizationStatus": "NOT_AUTHORIZED",
+      "stagingRevision": null,
+      "requiredEvidenceIds": ["BE-01", "BE-03", "BE-04", "BE-10"],
+      "exclusionPolicy": "NO_CLIENT_ONLY_CLOSURE",
+      "status": "BLOCKED_UNVERIFIED"
+    },
+    {
+      "id": "BSR-002",
+      "stopShipGate": "Image-administration functions enforce server-side authorization and ownership for every privileged write or delete.",
+      "affectedContractIds": ["AC-ADM-001"],
+      "affectedLedgerIds": ["X-021", "X-027"],
+      "backendOwner": null,
+      "mobileGateOwner": "mobile-primary",
+      "authorizationStatus": "NOT_AUTHORIZED",
+      "stagingRevision": null,
+      "requiredEvidenceIds": ["BE-01", "BE-03", "BE-04", "BE-10"],
+      "exclusionPolicy": "MANDATORY_CLIENT_EXCLUSION_AND_BACKEND_CLOSURE",
+      "status": "BLOCKED_UNVERIFIED"
+    },
+    {
+      "id": "BSR-003",
+      "stopShipGate": "Worker, partner, admin, provider, and service credential checks fail closed; exposed credentials are inventoried and rotated or revoked.",
+      "affectedContractIds": ["AC-PRV-001"],
+      "affectedLedgerIds": ["X-021", "X-027"],
+      "backendOwner": null,
+      "mobileGateOwner": "mobile-primary",
+      "authorizationStatus": "NOT_AUTHORIZED",
+      "stagingRevision": null,
+      "requiredEvidenceIds": ["BE-01", "BE-03", "BE-04", "BE-10", "BE-11"],
+      "exclusionPolicy": "MANDATORY_CLIENT_EXCLUSION_AND_BACKEND_CLOSURE",
+      "status": "BLOCKED_UNVERIFIED"
+    },
+    {
+      "id": "BSR-004",
+      "stopShipGate": "Caller identity, service-role use, JWT handling, RLS, and IDOR controls prevent cross-user or role-confused access.",
+      "affectedContractIds": ["AC-USR-001", "AC-USR-002", "AC-USR-003", "AC-DB-002"],
+      "affectedLedgerIds": ["X-014", "X-016", "X-027"],
+      "backendOwner": null,
+      "mobileGateOwner": "mobile-primary",
+      "authorizationStatus": "NOT_AUTHORIZED",
+      "stagingRevision": null,
+      "requiredEvidenceIds": ["BE-01", "BE-02", "BE-03", "BE-04", "BE-10"],
+      "exclusionPolicy": "NO_CLIENT_ONLY_CLOSURE",
+      "status": "BLOCKED_UNVERIFIED"
+    },
+    {
+      "id": "BSR-005",
+      "stopShipGate": "Anonymous and optional-identity public operations expose only approved projections without depending on unauthorized private access.",
+      "affectedContractIds": ["AC-PUB-001", "AC-PUB-002", "AC-PUB-003", "AC-PUB-004", "AC-DB-001"],
+      "affectedLedgerIds": ["X-014", "X-016", "X-027"],
+      "backendOwner": null,
+      "mobileGateOwner": "mobile-primary",
+      "authorizationStatus": "NOT_AUTHORIZED",
+      "stagingRevision": null,
+      "requiredEvidenceIds": ["BE-01", "BE-02", "BE-03", "BE-04", "BE-07", "BE-10"],
+      "exclusionPolicy": "ACCEPTED_SCOPE_REMOVAL_ONLY",
+      "status": "BLOCKED_UNVERIFIED"
+    },
+    {
+      "id": "BSR-006",
+      "stopShipGate": "Personal-analysis and contact queues never serialize bearer tokens and provide durable idempotent acknowledgement, retry, dead-letter, status, and restart behavior.",
+      "affectedContractIds": ["AC-RT-001", "AC-RT-002"],
+      "affectedLedgerIds": ["D-011", "D-012", "X-016", "X-027"],
+      "backendOwner": null,
+      "mobileGateOwner": "mobile-primary",
+      "authorizationStatus": "NOT_AUTHORIZED",
+      "stagingRevision": null,
+      "requiredEvidenceIds": ["BE-01", "BE-03", "BE-05", "BE-08", "BE-10"],
+      "exclusionPolicy": "ACCEPTED_SCOPE_REMOVAL_ONLY",
+      "status": "BLOCKED_UNVERIFIED"
+    },
+    {
+      "id": "BSR-007",
+      "stopShipGate": "Every release-required async route exists at the named revision with stable versioned behavior, or the affected experience is explicitly removed.",
+      "affectedContractIds": ["AC-RT-001", "AC-RT-002"],
+      "affectedLedgerIds": ["D-011", "D-012", "X-014", "X-027"],
+      "backendOwner": null,
+      "mobileGateOwner": "mobile-primary",
+      "authorizationStatus": "NOT_AUTHORIZED",
+      "stagingRevision": null,
+      "requiredEvidenceIds": ["BE-01", "BE-02", "BE-03", "BE-05", "BE-07", "BE-10"],
+      "exclusionPolicy": "ACCEPTED_SCOPE_REMOVAL_ONLY",
+      "status": "BLOCKED_UNVERIFIED"
+    },
+    {
+      "id": "BSR-008",
+      "stopShipGate": "Mobile-callable endpoints enforce payload, timeout, rate, cost, cancellation, abuse, and stable-error controls.",
+      "affectedContractIds": ["AC-AUTH-001", "AC-AUTH-002", "AC-PUB-001", "AC-PUB-002", "AC-PUB-003", "AC-PUB-004", "AC-USR-001", "AC-USR-002", "AC-USR-003", "AC-DB-001", "AC-DB-002", "AC-STO-001", "AC-DEL-001", "AC-RT-001", "AC-RT-002"],
+      "affectedLedgerIds": ["X-014", "X-016", "X-027"],
+      "backendOwner": null,
+      "mobileGateOwner": "mobile-primary",
+      "authorizationStatus": "NOT_AUTHORIZED",
+      "stagingRevision": null,
+      "requiredEvidenceIds": ["BE-01", "BE-03", "BE-08", "BE-10"],
+      "exclusionPolicy": "ACCEPTED_SCOPE_REMOVAL_ONLY",
+      "status": "BLOCKED_UNVERIFIED"
+    },
+    {
+      "id": "BSR-009",
+      "stopShipGate": "Account deletion is observable and complete, including retriable server-side Sign in with Apple token revocation when that provider is enabled.",
+      "affectedContractIds": ["AC-DEL-001"],
+      "affectedLedgerIds": ["S-008", "X-027"],
+      "backendOwner": null,
+      "mobileGateOwner": "mobile-primary",
+      "authorizationStatus": "NOT_AUTHORIZED",
+      "stagingRevision": null,
+      "requiredEvidenceIds": ["BE-01", "BE-03", "BE-06", "BE-10"],
+      "exclusionPolicy": "NO_EXCLUSION_FOR_SHIPPED_ACCOUNT_CREATION",
+      "status": "BLOCKED_UNVERIFIED"
+    },
+    {
+      "id": "BSR-010",
+      "stopShipGate": "Deployed source, functions, configuration, schema, policies, and migrations reconcile to one revision and reset cleanly in a disposable environment.",
+      "affectedContractIds": ["AC-AUTH-001", "AC-AUTH-002", "AC-PUB-001", "AC-PUB-002", "AC-PUB-003", "AC-PUB-004", "AC-USR-001", "AC-USR-002", "AC-USR-003", "AC-DB-001", "AC-DB-002", "AC-STO-001", "AC-DEL-001", "AC-RT-001", "AC-RT-002"],
+      "affectedLedgerIds": ["X-014", "X-027"],
+      "backendOwner": null,
+      "mobileGateOwner": "mobile-primary",
+      "authorizationStatus": "NOT_AUTHORIZED",
+      "stagingRevision": null,
+      "requiredEvidenceIds": ["BE-01", "BE-02", "BE-03", "BE-09", "BE-10"],
+      "exclusionPolicy": "NO_EXCLUSION_FOR_SHARED_RELEASE_ENVIRONMENT",
+      "status": "BLOCKED_UNVERIFIED"
+    },
+    {
+      "id": "BSR-011",
+      "stopShipGate": "Every approved mobile operation has a versioned typed request, response, event, and error contract with compatibility ownership.",
+      "affectedContractIds": ["AC-AUTH-001", "AC-AUTH-002", "AC-PUB-001", "AC-PUB-002", "AC-PUB-003", "AC-PUB-004", "AC-USR-001", "AC-USR-002", "AC-USR-003", "AC-DB-001", "AC-DB-002", "AC-STO-001", "AC-DEL-001", "AC-RT-001", "AC-RT-002"],
+      "affectedLedgerIds": ["X-014", "X-027"],
+      "backendOwner": null,
+      "mobileGateOwner": "mobile-primary",
+      "authorizationStatus": "NOT_AUTHORIZED",
+      "stagingRevision": null,
+      "requiredEvidenceIds": ["BE-01", "BE-02", "BE-03", "BE-07", "BE-10"],
+      "exclusionPolicy": "ACCEPTED_SCOPE_REMOVAL_ONLY",
+      "status": "BLOCKED_UNVERIFIED"
+    },
+    {
+      "id": "BSR-012",
+      "stopShipGate": "The dated 27-P0 and 57-P1 backlog snapshot is revalidated item by item, including fixture and placeholder surfaces, against the named deployed release scope.",
+      "affectedContractIds": ["AC-FIX-001", "AC-UNK-001"],
+      "affectedLedgerIds": ["X-027"],
+      "backendOwner": null,
+      "mobileGateOwner": "mobile-primary",
+      "authorizationStatus": "NOT_AUTHORIZED",
+      "stagingRevision": null,
+      "requiredEvidenceIds": ["BE-01", "BE-02", "BE-03", "BE-10", "BE-12"],
+      "exclusionPolicy": "ACCEPTED_SCOPE_REMOVAL_ONLY",
+      "status": "BLOCKED_UNVERIFIED"
+    }
+  ]
+}

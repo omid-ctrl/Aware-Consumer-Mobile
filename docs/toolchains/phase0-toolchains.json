@@ -1,0 +1,267 @@
+{
+  "$schema": "docs/schemas/phase0-toolchains.schema.json",
+  "version": 1,
+  "kind": "aware-consumer-phase0-toolchain-baseline",
+  "recordedAt": "2026-08-09",
+  "host": {
+    "operatingSystem": "darwin",
+    "architecture": "arm64"
+  },
+  "policy": {
+    "fullModeRequiresLocalArtifacts": true,
+    "fullModeRequiresVersionProbes": true,
+    "portableModeClaimsLocalReadiness": false,
+    "preparedArchiveClaimsRunnableToolchain": false,
+    "androidLicenseAcceptanceMayBeAutomated": false
+  },
+  "preparedTools": [
+    {
+      "id": "node",
+      "name": "Node.js",
+      "version": "22.23.1",
+      "state": "ARCHIVE_PREPARED",
+      "archive": {
+        "path": "artifacts/toolchains/downloads/node-v22.23.1-darwin-arm64.tar.gz",
+        "url": "https://nodejs.org/dist/v22.23.1/node-v22.23.1-darwin-arm64.tar.gz",
+        "checksumUrl": "https://nodejs.org/dist/v22.23.1/SHASUMS256.txt",
+        "sha256": "ef28d8fab2c0e4314522d4bb1b7173270aa3937e93b92cb7de79c112ac1fa953",
+        "sizeBytes": 50067502,
+        "format": "tar.gz"
+      },
+      "extractedTree": {
+        "path": "artifacts/toolchains/node/node-v22.23.1-darwin-arm64",
+        "algorithm": "AWARE_TOOLCHAIN_TREE_SHA256_V1",
+        "ignoredBasenames": [".DS_Store"],
+        "entryCount": 5865,
+        "sha256": "61d698d7a03056ad73331ea0a72586009f4b1d602db122313a37d6c1fbd10736"
+      },
+      "executable": {
+        "path": "artifacts/toolchains/node/node-v22.23.1-darwin-arm64/bin/node",
+        "command": [
+          "artifacts/toolchains/node/node-v22.23.1-darwin-arm64/bin/node",
+          "--version"
+        ],
+        "expectedOutputStream": "stdout",
+        "expectedOutput": "v22.23.1",
+        "runtimeProfile": null
+      },
+      "verification": {
+        "method": "ARCHIVE_SHA256_SIZE_TREE_DIGEST_AND_VERSION",
+        "requiredInFullMode": true
+      },
+      "runnableReady": false
+    },
+    {
+      "id": "npm",
+      "name": "npm",
+      "version": "10.9.8",
+      "state": "ARCHIVE_PREPARED",
+      "archive": {
+        "path": "artifacts/toolchains/downloads/npm-10.9.8.tgz",
+        "url": "https://registry.npmjs.org/npm/-/npm-10.9.8.tgz",
+        "checksumUrl": null,
+        "sha256": "3e68f9b5fcaf1a94ba0e37e6a565c920b2be6bd98998c50970385d6a692af780",
+        "sizeBytes": 2973275,
+        "format": "tgz"
+      },
+      "extractedTree": {
+        "path": "artifacts/toolchains/npm/package",
+        "algorithm": "AWARE_TOOLCHAIN_TREE_SHA256_V1",
+        "ignoredBasenames": [".DS_Store"],
+        "entryCount": 2523,
+        "sha256": "69a3acbc1c43b4585cf48ce2ad0bfc1deea1fec5b79619d3095cd960f098ea0f"
+      },
+      "executable": {
+        "path": "artifacts/toolchains/npm/package/bin/npm-cli.js",
+        "command": [
+          "artifacts/toolchains/node/node-v22.23.1-darwin-arm64/bin/node",
+          "artifacts/toolchains/npm/package/bin/npm-cli.js",
+          "--version"
+        ],
+        "expectedOutputStream": "stdout",
+        "expectedOutput": "10.9.8",
+        "runtimeProfile": null
+      },
+      "verification": {
+        "method": "ARCHIVE_SHA256_SIZE_TREE_DIGEST_AND_VERSION",
+        "requiredInFullMode": true
+      },
+      "runnableReady": false
+    },
+    {
+      "id": "temurin-jdk",
+      "name": "Eclipse Temurin JDK",
+      "version": "17.0.19+10",
+      "state": "ARCHIVE_PREPARED",
+      "archive": {
+        "path": "artifacts/toolchains/downloads/OpenJDK17U-jdk_aarch64_mac_hotspot_17.0.19_10.tar.gz",
+        "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.19%2B10/OpenJDK17U-jdk_aarch64_mac_hotspot_17.0.19_10.tar.gz",
+        "checksumUrl": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.19%2B10/OpenJDK17U-jdk_aarch64_mac_hotspot_17.0.19_10.tar.gz.sha256.txt",
+        "sha256": "8fa1eff40bb637a33613b2ccb8b12c70dc3661cc22cf8e784943715769a05336",
+        "sizeBytes": 185818964,
+        "format": "tar.gz"
+      },
+      "extractedTree": {
+        "path": "artifacts/toolchains/jdk/jdk-17.0.19+10",
+        "algorithm": "AWARE_TOOLCHAIN_TREE_SHA256_V1",
+        "ignoredBasenames": [".DS_Store"],
+        "entryCount": 550,
+        "sha256": "677a0cff02784320864ce9365f5c513ca459ede4f55550ea2ce660826582faa8"
+      },
+      "executable": {
+        "path": "artifacts/toolchains/jdk/jdk-17.0.19+10/Contents/Home/bin/java",
+        "command": [
+          "artifacts/toolchains/jdk/jdk-17.0.19+10/Contents/Home/bin/java",
+          "-version"
+        ],
+        "expectedOutputStream": "stderr",
+        "expectedOutput": "openjdk version \"17.0.19\" 2026-04-21\nOpenJDK Runtime Environment Temurin-17.0.19+10 (build 17.0.19+10)\nOpenJDK 64-Bit Server VM Temurin-17.0.19+10 (build 17.0.19+10, mixed mode, sharing)",
+        "runtimeProfile": null
+      },
+      "verification": {
+        "method": "ARCHIVE_SHA256_SIZE_TREE_DIGEST_AND_VERSION",
+        "requiredInFullMode": true
+      },
+      "runnableReady": false
+    },
+    {
+      "id": "maestro",
+      "name": "Maestro CLI",
+      "version": "2.6.1",
+      "state": "ARCHIVE_PREPARED",
+      "archive": {
+        "path": "artifacts/toolchains/downloads/maestro-2.6.1.zip",
+        "url": "https://github.com/mobile-dev-inc/Maestro/releases/download/cli-2.6.1/maestro.zip",
+        "checksumUrl": "https://github.com/mobile-dev-inc/Maestro/releases/download/cli-2.6.1/checksums_sha256.txt",
+        "sha256": "3440825f514f537c6a96bcf5de995780c2a4a7f83a43208fdc95d4f1fecfad3b",
+        "sizeBytes": 313458713,
+        "format": "zip"
+      },
+      "extractedTree": {
+        "path": "artifacts/toolchains/maestro/maestro",
+        "algorithm": "AWARE_TOOLCHAIN_TREE_SHA256_V1",
+        "ignoredBasenames": [".DS_Store"],
+        "entryCount": 198,
+        "sha256": "6672b640a2cb0de0dcb296e003bc9c20a85d29b707b24fa678dfd96caac0d0fb"
+      },
+      "executable": {
+        "path": "artifacts/toolchains/maestro/maestro/bin/maestro",
+        "command": [
+          "artifacts/toolchains/maestro/maestro/bin/maestro",
+          "--version"
+        ],
+        "expectedOutputStream": "stdout",
+        "expectedOutput": "2.6.1",
+        "runtimeProfile": "MAESTRO_REPOSITORY_IGNORED_RUNTIME"
+      },
+      "verification": {
+        "method": "ARCHIVE_SHA256_SIZE_TREE_DIGEST_AND_VERSION",
+        "requiredInFullMode": true
+      },
+      "runnableReady": false
+    }
+  ],
+  "android": {
+    "status": "OPERATOR_BLOCKED",
+    "installed": false,
+    "ready": false,
+    "license": {
+      "status": "NOT_ACCEPTED",
+      "acceptanceMode": "INTERACTIVE_OPERATOR_ONLY",
+      "acceptedBy": null,
+      "acceptedAt": null,
+      "evidencePath": null,
+      "blockerId": "P0-TC-BLOCK-001"
+    },
+    "components": [
+      {
+        "id": "android-command-line-tools",
+        "requestedVersion": "15859902",
+        "sdkPackage": null,
+        "status": "OPERATOR_BLOCKED",
+        "installed": false,
+        "ready": false,
+        "artifactPath": null,
+        "installPath": null,
+        "distribution": {
+          "url": "https://dl.google.com/android/repository/commandlinetools-mac_arm64-15859902_latest.zip",
+          "sha256": "835b62a26162b229b441d1f6d4680383815a270809eb33522c0d480fa5002c4e",
+          "sizeBytes": 156083281,
+          "format": "zip"
+        },
+        "blockerIds": ["P0-TC-BLOCK-001"]
+      },
+      {
+        "id": "android-platform-api-36",
+        "requestedVersion": "API_36",
+        "sdkPackage": "platforms;android-36",
+        "status": "OPERATOR_BLOCKED",
+        "installed": false,
+        "ready": false,
+        "artifactPath": null,
+        "installPath": null,
+        "distribution": null,
+        "blockerIds": ["P0-TC-BLOCK-001"]
+      },
+      {
+        "id": "android-build-tools-36",
+        "requestedVersion": "36.0.0",
+        "sdkPackage": "build-tools;36.0.0",
+        "status": "OPERATOR_BLOCKED",
+        "installed": false,
+        "ready": false,
+        "artifactPath": null,
+        "installPath": null,
+        "distribution": null,
+        "blockerIds": ["P0-TC-BLOCK-001"]
+      },
+      {
+        "id": "android-emulator",
+        "requestedVersion": null,
+        "sdkPackage": "emulator",
+        "status": "OPERATOR_BLOCKED",
+        "installed": false,
+        "ready": false,
+        "artifactPath": null,
+        "installPath": null,
+        "distribution": null,
+        "blockerIds": ["P0-TC-BLOCK-001"]
+      },
+      {
+        "id": "android-avd-system-image",
+        "requestedVersion": "API_36_ARM64",
+        "sdkPackage": "system-images;android-36;google_apis;arm64-v8a",
+        "status": "OPERATOR_BLOCKED",
+        "installed": false,
+        "ready": false,
+        "artifactPath": null,
+        "installPath": null,
+        "distribution": null,
+        "blockerIds": ["P0-TC-BLOCK-001"]
+      },
+      {
+        "id": "android-platform-tools-adb",
+        "requestedVersion": null,
+        "sdkPackage": "platform-tools",
+        "status": "OPERATOR_BLOCKED",
+        "installed": false,
+        "ready": false,
+        "artifactPath": null,
+        "installPath": null,
+        "distribution": null,
+        "blockerIds": ["P0-TC-BLOCK-001"]
+      }
+    ],
+    "blockers": [
+      {
+        "id": "P0-TC-BLOCK-001",
+        "kind": "ANDROID_SDK_LICENSE_ACCEPTANCE_REQUIRED",
+        "owner": "operator",
+        "status": "OPEN",
+        "soleBlocker": true,
+        "smallestNextAction": "Review and accept the applicable Android SDK license terms through the official interactive operator flow; automation must not answer the prompts.",
+        "referenceUrl": "https://developer.android.com/tools/sdkmanager"
+      }
+    ]
+  }
+}

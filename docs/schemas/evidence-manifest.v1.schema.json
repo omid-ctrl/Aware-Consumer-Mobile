@@ -1,0 +1,414 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aware-consumer.invalid/schemas/evidence-manifest.v1.schema.json",
+  "title": "Aware Consumer detailed evidence manifest version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "kind",
+    "version",
+    "id",
+    "subject",
+    "scope",
+    "target",
+    "dataContext",
+    "claims",
+    "executions",
+    "artifacts",
+    "findings",
+    "reviews",
+    "summary"
+  ],
+  "properties": {
+    "$schema": { "const": "docs/schemas/evidence-manifest.v1.schema.json" },
+    "kind": { "const": "aware-consumer-evidence-manifest" },
+    "version": { "const": 1 },
+    "id": { "$ref": "#/$defs/slug" },
+    "subject": { "$ref": "#/$defs/subject" },
+    "scope": { "$ref": "#/$defs/scope" },
+    "target": { "$ref": "#/$defs/target" },
+    "dataContext": { "$ref": "#/$defs/dataContext" },
+    "claims": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/claim" }
+    },
+    "executions": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/execution" }
+    },
+    "artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/artifact" }
+    },
+    "findings": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/finding" }
+    },
+    "reviews": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/review" }
+    },
+    "summary": { "$ref": "#/$defs/summary" }
+  },
+  "$defs": {
+    "nonEmpty": { "type": "string", "minLength": 1 },
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "sha1": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "safePath": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*(?:/[A-Za-z0-9][A-Za-z0-9._-]*)*$"
+    },
+    "scope": { "type": "string", "enum": ["common", "ios", "android"] },
+    "ledgerId": {
+      "type": "string",
+      "pattern": "^(?:R|D|P|S|X|Q|WD|DEC)-[0-9]{3}$"
+    },
+    "testId": {
+      "type": "string",
+      "pattern": "^(?:R|D|P|S|X|Q|WD|DEC)-[0-9]{3}-(?:U|C|R|K|E|V|A|P|S|D)-[0-9]{3}(?:_[a-z0-9]+(?:_[a-z0-9]+)*)?$"
+    },
+    "evidenceCode": {
+      "type": "string",
+      "enum": ["U", "C", "R", "K", "E", "V", "A", "P", "S", "D"]
+    },
+    "stringList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/nonEmpty" }
+    },
+    "ledgerIdList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/ledgerId" }
+    },
+    "testIdList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/testId" }
+    },
+    "evidenceCodeList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/evidenceCode" }
+    },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "commit", "tree", "ledgerSha256", "policySha256"],
+      "properties": {
+        "repository": { "const": "omid-ctrl/Aware-Consumer-Mobile" },
+        "commit": { "$ref": "#/$defs/sha1" },
+        "tree": { "$ref": "#/$defs/sha1" },
+        "ledgerSha256": { "$ref": "#/$defs/sha256" },
+        "policySha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "appBuild": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": [
+        "configuration",
+        "artifactSha256",
+        "appVersion",
+        "buildVersion",
+        "runtimeVersion",
+        "developmentClient",
+        "expoGo"
+      ],
+      "properties": {
+        "configuration": { "type": "string", "enum": ["development", "preview", "release"] },
+        "artifactSha256": { "$ref": "#/$defs/sha256" },
+        "appVersion": { "$ref": "#/$defs/nonEmpty" },
+        "buildVersion": { "$ref": "#/$defs/nonEmpty" },
+        "runtimeVersion": { "$ref": "#/$defs/nonEmpty" },
+        "developmentClient": { "type": "boolean" },
+        "expoGo": { "const": false }
+      }
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "platform",
+        "osName",
+        "osVersion",
+        "osBuild",
+        "deviceClass",
+        "deviceModel",
+        "architecture",
+        "executionKind",
+        "locale",
+        "timeZone",
+        "textScalePermille",
+        "theme",
+        "reducedMotion",
+        "increasedContrast",
+        "appBuild"
+      ],
+      "properties": {
+        "platform": { "type": ["string", "null"], "enum": ["ios", "android", null] },
+        "osName": { "type": ["string", "null"], "minLength": 1 },
+        "osVersion": { "type": ["string", "null"], "minLength": 1 },
+        "osBuild": { "type": ["string", "null"], "minLength": 1 },
+        "deviceClass": { "type": ["string", "null"], "minLength": 1 },
+        "deviceModel": { "type": ["string", "null"], "minLength": 1 },
+        "architecture": { "type": ["string", "null"], "minLength": 1 },
+        "executionKind": {
+          "type": "string",
+          "enum": ["ci", "simulator", "physical", "device-lab"]
+        },
+        "locale": { "$ref": "#/$defs/nonEmpty" },
+        "timeZone": { "$ref": "#/$defs/nonEmpty" },
+        "textScalePermille": { "type": "integer" },
+        "theme": { "type": "string", "enum": ["light", "dark"] },
+        "reducedMotion": { "type": "boolean" },
+        "increasedContrast": { "type": "boolean" },
+        "appBuild": { "$ref": "#/$defs/appBuild" }
+      }
+    },
+    "fixture": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["id", "version", "sha256", "source", "sanitizationReviewId"],
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "version": { "$ref": "#/$defs/nonEmpty" },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "source": { "type": "string", "enum": ["synthetic", "sanitized"] },
+        "sanitizationReviewId": { "$ref": "#/$defs/nonEmpty" }
+      }
+    },
+    "dataContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "environment",
+        "fixture",
+        "contractRevision",
+        "disposableRunIdSha256",
+        "cleanupOutcome"
+      ],
+      "properties": {
+        "environment": {
+          "type": "string",
+          "enum": ["deterministic-mock", "authorized-staging", "production-readonly"]
+        },
+        "fixture": { "$ref": "#/$defs/fixture" },
+        "contractRevision": { "type": ["string", "null"], "minLength": 1 },
+        "disposableRunIdSha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+        "cleanupOutcome": { "type": "string", "enum": ["NOT_APPLICABLE", "PASS", "BLOCKED"] }
+      }
+    },
+    "implementationRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "gitBlob", "sha256"],
+      "properties": {
+        "path": { "$ref": "#/$defs/safePath" },
+        "gitBlob": { "$ref": "#/$defs/sha1" },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ledgerId",
+        "ledgerStatus",
+        "claimType",
+        "outcome",
+        "implementationRefs",
+        "testIds",
+        "evidenceCodes",
+        "proofIds",
+        "blockerIds",
+        "deviationDecisionRefs"
+      ],
+      "properties": {
+        "ledgerId": { "$ref": "#/$defs/ledgerId" },
+        "ledgerStatus": {
+          "type": "string",
+          "enum": ["IMP", "VI", "VA", "PASS", "DEF-A"]
+        },
+        "claimType": {
+          "type": "string",
+          "enum": ["implementation", "platform-verification", "release-exclusion"]
+        },
+        "outcome": { "type": "string", "enum": ["IMPLEMENTED", "PASS", "EXCLUDED"] },
+        "implementationRefs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/implementationRef" }
+        },
+        "testIds": { "$ref": "#/$defs/testIdList" },
+        "evidenceCodes": { "$ref": "#/$defs/evidenceCodeList" },
+        "proofIds": { "$ref": "#/$defs/stringList" },
+        "blockerIds": { "$ref": "#/$defs/stringList" },
+        "deviationDecisionRefs": { "$ref": "#/$defs/stringList" }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "evidenceCodes",
+        "argv",
+        "cwd",
+        "startedAt",
+        "completedAt",
+        "exitCode",
+        "outcome",
+        "attempt",
+        "retryOf",
+        "testIds",
+        "resultArtifactId",
+        "buildSha256"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "evidenceCodes": { "$ref": "#/$defs/evidenceCodeList" },
+        "argv": { "$ref": "#/$defs/stringList" },
+        "cwd": { "$ref": "#/$defs/safePath" },
+        "startedAt": { "$ref": "#/$defs/nonEmpty" },
+        "completedAt": { "$ref": "#/$defs/nonEmpty" },
+        "exitCode": { "type": "integer" },
+        "outcome": { "type": "string", "enum": ["PASS", "FAIL", "BLOCKED", "INCONCLUSIVE"] },
+        "attempt": { "type": "integer" },
+        "retryOf": { "type": ["string", "null"], "minLength": 1 },
+        "testIds": { "$ref": "#/$defs/testIdList" },
+        "resultArtifactId": { "$ref": "#/$defs/nonEmpty" },
+        "buildSha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "redaction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "policySha256",
+        "scanner",
+        "scannerVersion",
+        "outcome",
+        "reportArtifactId",
+        "secretFindings",
+        "piiFindings",
+        "productionDataFindings"
+      ],
+      "properties": {
+        "policySha256": { "$ref": "#/$defs/sha256" },
+        "scanner": { "$ref": "#/$defs/nonEmpty" },
+        "scannerVersion": { "$ref": "#/$defs/nonEmpty" },
+        "outcome": { "const": "PASS" },
+        "reportArtifactId": { "$ref": "#/$defs/nonEmpty" },
+        "secretFindings": { "const": 0 },
+        "piiFindings": { "const": 0 },
+        "productionDataFindings": { "const": 0 }
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "path",
+        "kind",
+        "mediaType",
+        "bytes",
+        "sha256",
+        "producedBy",
+        "ledgerIds",
+        "testIds",
+        "redaction"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "path": { "$ref": "#/$defs/safePath" },
+        "kind": { "$ref": "#/$defs/slug" },
+        "mediaType": { "$ref": "#/$defs/nonEmpty" },
+        "bytes": { "type": "integer" },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "producedBy": { "$ref": "#/$defs/slug" },
+        "ledgerIds": { "$ref": "#/$defs/ledgerIdList" },
+        "testIds": { "$ref": "#/$defs/testIdList" },
+        "redaction": { "$ref": "#/$defs/redaction" }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "severity", "status", "ledgerIds", "owner", "expiresAt"],
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "severity": { "type": "string", "enum": ["P0", "P1", "P2", "P3"] },
+        "status": { "type": "string", "enum": ["OPEN", "CLOSED"] },
+        "ledgerIds": { "$ref": "#/$defs/ledgerIdList" },
+        "owner": { "$ref": "#/$defs/nonEmpty" },
+        "expiresAt": { "type": ["string", "null"], "minLength": 1 }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "outcome",
+        "provenance",
+        "reviewer",
+        "reviewedArtifactIds",
+        "ledgerIds",
+        "completedAt"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "kind": {
+          "type": "string",
+          "enum": ["coordinator", "platform", "visual", "accessibility", "security", "release"]
+        },
+        "outcome": { "const": "APPROVED" },
+        "provenance": { "type": "string", "enum": ["protected-workflow", "signed-review"] },
+        "reviewer": { "$ref": "#/$defs/nonEmpty" },
+        "reviewedArtifactIds": { "$ref": "#/$defs/stringList" },
+        "ledgerIds": { "$ref": "#/$defs/ledgerIdList" },
+        "completedAt": { "$ref": "#/$defs/nonEmpty" }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "outcome",
+        "passed",
+        "failed",
+        "blocked",
+        "inconclusive",
+        "skipped",
+        "retryCount",
+        "openP0",
+        "openP1"
+      ],
+      "properties": {
+        "outcome": { "const": "PASS" },
+        "passed": { "type": "integer" },
+        "failed": { "const": 0 },
+        "blocked": { "const": 0 },
+        "inconclusive": { "const": 0 },
+        "skipped": { "const": 0 },
+        "retryCount": { "type": "integer" },
+        "openP0": { "const": 0 },
+        "openP1": { "const": 0 }
+      }
+    }
+  }
+}

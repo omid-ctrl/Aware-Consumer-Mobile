@@ -1,0 +1,70 @@
+{
+  "$schema": "./docs/schemas/source-lock.schema.json",
+  "version": 2,
+  "auditedAt": "2026-08-09T07:31:19Z",
+  "statusFormat": "porcelain-v1",
+  "untrackedFiles": "all",
+  "deploymentContractRevision": null,
+  "repositories": [
+    {
+      "id": "frontend",
+      "role": "immutable Next.js reference",
+      "path": "/Users/omidebrahimi/Desktop/Projects/Aware Consumer/Front End /aware_app_next",
+      "branch": "update/redesign_v3_omid",
+      "commit": "1a796e4adf1825fd850895219df0c415456a054d",
+      "allowedStatusLines": [
+        " M DataImports/politician-bios/out/qa/report.json",
+        "?? .impeccable/mocks/elections-option-a-split-docket.png",
+        "?? .impeccable/mocks/elections-option-a-split-docket.png.json",
+        "?? .impeccable/mocks/elections-option-b-inline-docket.png",
+        "?? .impeccable/mocks/elections-option-b-inline-docket.png.json",
+        "?? .impeccable/mocks/elections-option-c-briefing.png",
+        "?? .impeccable/mocks/elections-option-c-briefing.png.json",
+        "?? PRODUCT.md"
+      ],
+      "allowedFileFingerprints": [
+        {
+          "path": "DataImports/politician-bios/out/qa/report.json",
+          "sha256": "21ca81869871681ef81065ab8ca7df7eb18046911d3df1920e6a7f2f7f197a97"
+        },
+        {
+          "path": ".impeccable/mocks/elections-option-a-split-docket.png",
+          "sha256": "b0250d32d3c8924da36836a5db913f76d220a16054dcf90f322050441fbc839e"
+        },
+        {
+          "path": ".impeccable/mocks/elections-option-a-split-docket.png.json",
+          "sha256": "ac2d0638ab3b49ec724b4cc8df9ec781d8de8b5410badf7a00f033c7970a42f9"
+        },
+        {
+          "path": ".impeccable/mocks/elections-option-b-inline-docket.png",
+          "sha256": "b57989098772034166930e6eb79be5e3b4d7fb8ddbb58f1fdfce477764436271"
+        },
+        {
+          "path": ".impeccable/mocks/elections-option-b-inline-docket.png.json",
+          "sha256": "2b4480e13cc3fe9711e924d4f0e5a8667ce1d909a3d89b2ca3ff8615e307f31f"
+        },
+        {
+          "path": ".impeccable/mocks/elections-option-c-briefing.png",
+          "sha256": "6ba76245db42e1231a5650cd51296ea5aad0decb9a3ccf6bf59f8ba748e262a1"
+        },
+        {
+          "path": ".impeccable/mocks/elections-option-c-briefing.png.json",
+          "sha256": "bbc69a6d64c222ee741ae99dd09fb5243b4abd91ed4ba1f525e73d4b1f3adb93"
+        },
+        {
+          "path": "PRODUCT.md",
+          "sha256": "9350613320c3b048a08a3af21d5461c6ce07b13cbd58dc723cf555fa4c041f80"
+        }
+      ]
+    },
+    {
+      "id": "backend",
+      "role": "immutable Python/Supabase reference",
+      "path": "/Users/omidebrahimi/Desktop/Projects/Aware Consumer/Back End/aware_analysis",
+      "branch": "update/coolify",
+      "commit": "a38d667adf038799db2149104deee168f1ee47c9",
+      "allowedStatusLines": [],
+      "allowedFileFingerprints": []
+    }
+  ]
+}

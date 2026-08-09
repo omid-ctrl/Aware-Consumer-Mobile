@@ -1,0 +1,605 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aware-consumer.invalid/schemas/phase0-baseline.schema.json",
+  "title": "Aware Consumer Phase 0 baseline evidence",
+  "description": "Fail-closed structure for source identity, web debt, visual evidence, contract inventory, and external blockers.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "version",
+    "auditedAt",
+    "sourceLockVersion",
+    "sourceCommits",
+    "knownWebDebt",
+    "visualBaselinePolicy",
+    "visualBaselines",
+    "contractFixtures",
+    "blockers"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "./schemas/phase0-baseline.schema.json"
+    },
+    "version": {
+      "const": 1
+    },
+    "auditedAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]+)?Z$"
+    },
+    "sourceLockVersion": {
+      "const": 2
+    },
+    "sourceCommits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "frontend",
+        "backend"
+      ],
+      "properties": {
+        "frontend": {
+          "$ref": "#/$defs/gitCommit"
+        },
+        "backend": {
+          "$ref": "#/$defs/gitCommit"
+        }
+      }
+    },
+    "knownWebDebt": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "$ref": "#/$defs/debt"
+      }
+    },
+    "visualBaselinePolicy": {
+      "$ref": "#/$defs/visualBaselinePolicy"
+    },
+    "visualBaselines": {
+      "type": "array",
+      "minItems": 23,
+      "maxItems": 23,
+      "items": {
+        "$ref": "#/$defs/visual"
+      }
+    },
+    "contractFixtures": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "$ref": "#/$defs/contractFixture"
+      }
+    },
+    "blockers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/blocker"
+      }
+    }
+  },
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "gitCommit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "contractFixturePath": {
+      "description": "Normalized repository-relative contract evidence path under artifacts/ or test-results/. The verifier rejects traversal, symlinks, missing paths, unreadable or empty files, and non-regular files.",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?:artifacts|test-results)/(?:((?!\\.{1,2}(?:/|$))[A-Za-z0-9._-]+)/)*(?!\\.{1,2}$)[A-Za-z0-9._-]+$"
+    },
+    "ledgerId": {
+      "type": "string",
+      "pattern": "^(?:R|D|P|S|X|Q|WD|DEC)-[0-9]{3}$"
+    },
+    "stringList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/nonEmptyString"
+      }
+    },
+    "affectedLedgerIds": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/ledgerId"
+      }
+    },
+    "debt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "currentEvidence",
+        "nativeRequirement",
+        "affectedLedgerIds",
+        "owner",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^WD-[0-9]{3}$"
+        },
+        "currentEvidence": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "nativeRequirement": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "affectedLedgerIds": {
+          "$ref": "#/$defs/affectedLedgerIds"
+        },
+        "owner": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "status": {
+          "const": "OPEN"
+        }
+      }
+    },
+    "visualBaselinePolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "figmaFileKey",
+        "figmaFileName",
+        "precedence",
+        "requiredVariants",
+        "captureSchemaVersion",
+        "unknownEvidencePolicy",
+        "copyPolicy"
+      ],
+      "properties": {
+        "figmaFileKey": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "figmaFileName": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "precedence": {
+          "$ref": "#/$defs/stringList"
+        },
+        "requiredVariants": {
+          "$ref": "#/$defs/stringList"
+        },
+        "captureSchemaVersion": {
+          "const": 1
+        },
+        "unknownEvidencePolicy": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "copyPolicy": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "viewport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "width",
+        "height",
+        "unit"
+      ],
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "CSS_PX",
+            "POINTS",
+            "DP"
+          ]
+        }
+      }
+    },
+    "capture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "imagePath",
+        "imageSha256",
+        "figmaNodeId",
+        "viewport",
+        "state",
+        "theme",
+        "fontScale",
+        "captureDate",
+        "fixtureId"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "READY",
+            "INCONCLUSIVE",
+            "UNAVAILABLE"
+          ]
+        },
+        "imagePath": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^/"
+        },
+        "imageSha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "figmaNodeId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9]+-[0-9]+$"
+        },
+        "viewport": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "width",
+            "height",
+            "unit"
+          ],
+          "properties": {
+            "width": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "unit": {
+              "type": "string",
+              "enum": [
+                "CSS_PX",
+                "POINTS",
+                "DP"
+              ]
+            }
+          }
+        },
+        "state": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "theme": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "LIGHT",
+            "DARK",
+            "INCREASED_CONTRAST",
+            null
+          ]
+        },
+        "fontScale": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "captureDate": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "fixtureId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      }
+    },
+    "visual": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "webRoute",
+        "sourceReference",
+        "figmaNodeIds",
+        "captures",
+        "fixtureLabel",
+        "sanitizationStatus",
+        "status",
+        "owner",
+        "blockerId"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^R-[0-9]{3}$"
+        },
+        "webRoute": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "sourceReference": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "figmaNodeIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9]+-[0-9]+$"
+          }
+        },
+        "captures": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/capture"
+          }
+        },
+        "fixtureLabel": {
+          "type": "string",
+          "enum": [
+            "LIVE",
+            "FIXTURE",
+            "UNAVAILABLE"
+          ]
+        },
+        "sanitizationStatus": {
+          "type": "string",
+          "enum": [
+            "SANITIZED",
+            "INCONCLUSIVE",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "READY",
+            "BLOCKED",
+            "INCONCLUSIVE"
+          ]
+        },
+        "owner": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "blockerId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^BL-P0-[0-9]{3}$"
+        }
+      }
+    },
+    "contractFixture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "surface",
+        "operations",
+        "provenance",
+        "truth",
+        "fixturePaths",
+        "sanitizationStatus",
+        "status",
+        "owner",
+        "blockerId"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^CF-[A-Z]+-[0-9]{3}$"
+        },
+        "surface": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "operations": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "provenance": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "truth": {
+          "type": "string",
+          "enum": [
+            "LIVE",
+            "FIXTURE",
+            "UNAVAILABLE"
+          ]
+        },
+        "fixturePaths": {
+          "description": "READY contracts retain distinct real examples whose path tokens include lowercase positive and negative classifications.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/contractFixturePath"
+          }
+        },
+        "sanitizationStatus": {
+          "type": "string",
+          "enum": [
+            "SANITIZED",
+            "INCONCLUSIVE",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "READY",
+            "BLOCKED",
+            "INCONCLUSIVE"
+          ]
+        },
+        "owner": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "blockerId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^BL-P0-[0-9]{3}$"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "READY"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "truth": {
+                "enum": [
+                  "LIVE",
+                  "FIXTURE"
+                ]
+              },
+              "fixturePaths": {
+                "minItems": 2,
+                "allOf": [
+                  {
+                    "contains": {
+                      "type": "string",
+                      "pattern": "(?:^|[/._-])positive(?:[/._-]|$)"
+                    }
+                  },
+                  {
+                    "contains": {
+                      "type": "string",
+                      "pattern": "(?:^|[/._-])negative(?:[/._-]|$)"
+                    }
+                  }
+                ]
+              },
+              "sanitizationStatus": {
+                "const": "SANITIZED"
+              },
+              "blockerId": {
+                "const": null
+              }
+            }
+          }
+        }
+      ]
+    },
+    "blocker": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "category",
+        "dependency",
+        "owner",
+        "affectedLedgerIds",
+        "status",
+        "evidence",
+        "workCompleted",
+        "safeAlternativesExhausted",
+        "smallestOperatorAction"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^BL-P0-[0-9]{3}$"
+        },
+        "category": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "dependency": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "owner": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "affectedLedgerIds": {
+          "$ref": "#/$defs/affectedLedgerIds"
+        },
+        "status": { "const": "OPEN" },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "workCompleted": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "safeAlternativesExhausted": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "smallestOperatorAction": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    }
+  }
+}

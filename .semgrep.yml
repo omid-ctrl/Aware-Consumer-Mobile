@@ -1,0 +1,54 @@
+rules:
+  - id: aware.raw-fetch-outside-transport
+    message: Raw fetch is restricted to the typed transport layer.
+    severity: ERROR
+    languages: [typescript]
+    pattern: fetch(...)
+    paths:
+      include: [src]
+      exclude: [src/data/clients/**]
+
+  - id: aware.raw-supabase-import-outside-transport
+    message: Supabase SDK imports are restricted to the typed transport layer.
+    severity: ERROR
+    languages: [typescript]
+    pattern-either:
+      - pattern: import $X from '@supabase/supabase-js'
+      - pattern: import { ... } from '@supabase/supabase-js'
+      - pattern: require('@supabase/supabase-js')
+    paths:
+      include: [src]
+      exclude: [src/data/clients/**]
+
+  - id: aware.async-storage-session-risk
+    message: AsyncStorage is not approved for native session secrets.
+    severity: ERROR
+    languages: [typescript]
+    pattern-either:
+      - pattern: import $X from '@react-native-async-storage/async-storage'
+      - pattern: import { ... } from '@react-native-async-storage/async-storage'
+      - pattern: require('@react-native-async-storage/async-storage')
+    paths:
+      include: [src]
+
+  - id: aware.dynamic-code-execution
+    message: Dynamic code execution is forbidden in the mobile client.
+    severity: ERROR
+    languages: [typescript]
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: new Function(...)
+    paths:
+      include: [src]
+
+  - id: aware.posthog-outside-adapter
+    message: PostHog imports are restricted to the reviewed analytics adapter.
+    severity: ERROR
+    languages: [typescript]
+    pattern-either:
+      - pattern: import $X from 'posthog-react-native'
+      - pattern: import { ... } from 'posthog-react-native'
+      - pattern: require('posthog-react-native')
+    paths:
+      include: [src]
+      exclude: [src/analytics/**]

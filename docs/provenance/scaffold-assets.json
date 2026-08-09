@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "status": "TEMPORARY_SCAFFOLD_PLACEHOLDERS",
+  "source": {
+    "package": "expo-template-default@57.0.13",
+    "integrity": "sha512-tt6pPNR0tEfhhlTZJoUlQvWMEKpjACLWhf6TUOQPwZl6G2cf1OqI7vNseCkzzqnJyGj90tyH7v0n6g9rI3qsBg=="
+  },
+  "maximumAssetBytes": 1048576,
+  "approvedForRelease": false,
+  "assets": [
+    {
+      "path": "assets/expo.icon/Assets/expo-symbol 2.svg",
+      "mediaType": "image/svg+xml",
+      "bytes": 608,
+      "sha256": "ad117d20fd819f4ec71876ce09c0e8b9275b1f20c5ec3c9d7d1914977ceffec6"
+    },
+    {
+      "path": "assets/expo.icon/Assets/grid.png",
+      "mediaType": "image/png",
+      "bytes": 53681,
+      "sha256": "8247d79a2b31328fe4e330a973e6fae16924ed9aebd72c64d464d6856ab18c72",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "path": "assets/expo.icon/icon.json",
+      "mediaType": "application/json",
+      "bytes": 780,
+      "sha256": "747c56e178222a6255c6dd61c5de011b286cdc935febe89f04d1b191c3d076fe"
+    },
+    {
+      "path": "assets/images/android-icon-background.png",
+      "mediaType": "image/png",
+      "bytes": 17549,
+      "sha256": "fb139c2dee362ebf2070e23b96da6fc0d43f8492de38b8af1fd7223e19b5861d",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "assets/images/android-icon-foreground.png",
+      "mediaType": "image/png",
+      "bytes": 78796,
+      "sha256": "9e3d0315a33c6799de601dd34cd8bf8cc3a8d16f3bf75592baec2ceb7240b391",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "assets/images/android-icon-monochrome.png",
+      "mediaType": "image/png",
+      "bytes": 4140,
+      "sha256": "6371fc2c12e33ad2215a86c281db3d682a81bebe7c957a842c13b8bf00cceb83",
+      "width": 432,
+      "height": 432
+    },
+    {
+      "path": "assets/images/favicon.png",
+      "mediaType": "image/png",
+      "bytes": 1129,
+      "sha256": "a4e030697a7571b3e95d31860e4da55d2f98e5e861e2b55e414f45a8556828ba",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "path": "assets/images/icon.png",
+      "mediaType": "image/png",
+      "bytes": 799005,
+      "sha256": "7a667804bb80a6a424a5daf18a2599c4f32237cf06fe78fc0de45dbb09e0eccf",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "path": "assets/images/splash-icon.png",
+      "mediaType": "image/png",
+      "bytes": 3317,
+      "sha256": "27b060a757a29038c9618586baa0ba3894dbe60d084c6059df497ff429c2d92f",
+      "width": 228,
+      "height": 213
+    }
+  ]
+}

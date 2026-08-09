@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://awareconsumer.app/schemas/backend-security-release-checklist.schema.json",
+  "title": "Aware Consumer backend security release checklist",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "version",
+    "kind",
+    "auditDate",
+    "overallStatus",
+    "namedBackendOwner",
+    "separateAuthorization",
+    "authorizedStagingRevision",
+    "backlogSnapshot",
+    "evidenceRequirements",
+    "items"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "schemas/backend-security-release-checklist.schema.json"
+    },
+    "version": { "const": 1 },
+    "kind": { "const": "aware-consumer-backend-security-release-checklist" },
+    "auditDate": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "overallStatus": { "const": "BLOCKED_UNVERIFIED" },
+    "namedBackendOwner": { "type": "null" },
+    "separateAuthorization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "reference"],
+      "properties": {
+        "status": { "const": "NOT_AUTHORIZED" },
+        "reference": { "type": "null" }
+      }
+    },
+    "authorizedStagingRevision": { "type": "null" },
+    "backlogSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reportedTotal", "p0", "p1", "source", "deployedStateVerified"],
+      "properties": {
+        "reportedTotal": { "const": 128 },
+        "p0": { "const": 27 },
+        "p1": { "const": 57 },
+        "source": { "type": "string", "minLength": 1 },
+        "deployedStateVerified": { "const": false }
+      }
+    },
+    "evidenceRequirements": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "requirement"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^BE-[0-9]{2}$" },
+          "requirement": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "stopShipGate",
+          "affectedContractIds",
+          "affectedLedgerIds",
+          "backendOwner",
+          "mobileGateOwner",
+          "authorizationStatus",
+          "stagingRevision",
+          "requiredEvidenceIds",
+          "exclusionPolicy",
+          "status"
+        ],
+        "properties": {
+          "id": { "type": "string", "pattern": "^BSR-[0-9]{3}$" },
+          "stopShipGate": { "type": "string", "minLength": 1 },
+          "affectedContractIds": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "pattern": "^AC-[A-Z]+-[0-9]{3}$" }
+          },
+          "affectedLedgerIds": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "pattern": "^[RDPQSX]-[0-9]{3}$" }
+          },
+          "backendOwner": { "type": "null" },
+          "mobileGateOwner": { "const": "mobile-primary" },
+          "authorizationStatus": { "const": "NOT_AUTHORIZED" },
+          "stagingRevision": { "type": "null" },
+          "requiredEvidenceIds": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "pattern": "^BE-[0-9]{2}$" }
+          },
+          "exclusionPolicy": {
+            "enum": [
+              "NO_CLIENT_ONLY_CLOSURE",
+              "MANDATORY_CLIENT_EXCLUSION_AND_BACKEND_CLOSURE",
+              "ACCEPTED_SCOPE_REMOVAL_ONLY",
+              "NO_EXCLUSION_FOR_SHIPPED_ACCOUNT_CREATION",
+              "NO_EXCLUSION_FOR_SHARED_RELEASE_ENVIRONMENT"
+            ]
+          },
+          "status": { "const": "BLOCKED_UNVERIFIED" }
+        }
+      }
+    }
+  }
+}

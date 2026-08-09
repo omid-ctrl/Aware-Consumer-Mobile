@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://awareconsumer.app/schemas/phase0-exit.schema.json",
+  "title": "Aware Consumer Phase 0 exit record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "version", "kind", "evaluatedAt", "criteria"],
+  "properties": {
+    "$schema": { "const": "schemas/phase0-exit.schema.json" },
+    "version": { "const": 1 },
+    "kind": { "const": "aware-consumer-phase0-exit-record" },
+    "evaluatedAt": { "const": "2026-08-09" },
+    "criteria": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "area",
+          "disposition",
+          "owner",
+          "blockerIds",
+          "externalBlockerKind",
+          "evidence",
+          "smallestNextAction"
+        ],
+        "properties": {
+          "id": { "type": "string", "pattern": "^P0-EXIT-[0-9]{3}$" },
+          "area": {
+            "enum": [
+              "identity-accounts-environments",
+              "ios-platform-path",
+              "android-platform-path",
+              "architecture-decisions",
+              "immutable-source-baseline",
+              "backend-security-ownership",
+              "design-contract-baselines"
+            ]
+          },
+          "disposition": {
+            "enum": ["PASS", "BLOCKED", "RUNNABLE", "OPERATOR_BLOCKED", "LOCAL_ACTION_REQUIRED"]
+          },
+          "owner": { "type": "string", "minLength": 1 },
+          "blockerIds": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^BL-P0-[0-9]{3}$" }
+          },
+          "externalBlockerKind": {
+            "enum": [
+              null,
+              "INTERACTIVE_XCODE_INSTALL_OR_LICENSE",
+              "ANDROID_SDK_LICENSE_ACCEPTANCE_REQUIRED",
+              "PHYSICAL_DEVICE_REQUIRED",
+              "ACCOUNT_AUTHORITY_REQUIRED",
+              "PERMISSION_DENIED",
+              "INSUFFICIENT_DISK_OR_HOST_CAPABILITY"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "smallestNextAction": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

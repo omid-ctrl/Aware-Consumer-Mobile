@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://awareconsumer.app/schemas/evidence-redaction-report.v1.schema.json",
+  "title": "Aware Consumer evidence redaction report v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "kind",
+    "version",
+    "policySha256",
+    "scanner",
+    "scannerVersion",
+    "outcome",
+    "artifacts",
+    "secretFindings",
+    "piiFindings",
+    "productionDataFindings"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "docs/schemas/evidence-redaction-report.v1.schema.json"
+    },
+    "kind": {
+      "const": "aware-consumer-evidence-redaction-report"
+    },
+    "version": {
+      "const": 1
+    },
+    "policySha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "scanner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scannerVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "outcome": {
+      "const": "PASS"
+    },
+    "artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "path", "bytes", "sha256"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*(?:/[A-Za-z0-9][A-Za-z0-9._-]*)*$"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "secretFindings": {
+      "const": 0
+    },
+    "piiFindings": {
+      "const": 0
+    },
+    "productionDataFindings": {
+      "const": 0
+    }
+  }
+}

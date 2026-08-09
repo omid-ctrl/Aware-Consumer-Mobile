@@ -1,0 +1,1321 @@
+{
+  "$schema": "./schemas/phase0-baseline.schema.json",
+  "version": 1,
+  "auditedAt": "2026-08-09T07:31:19Z",
+  "sourceLockVersion": 2,
+  "sourceCommits": {
+    "frontend": "1a796e4adf1825fd850895219df0c415456a054d",
+    "backend": "a38d667adf038799db2149104deee168f1ee47c9"
+  },
+  "knownWebDebt": [
+    {
+      "id": "WD-001",
+      "currentEvidence": "54 distinct under-44px controls in tablet census",
+      "nativeRequirement": "Meet 44pt iOS and 48dp Android minimums; log any exception as a blocking accessibility defect",
+      "affectedLedgerIds": [
+        "X-012"
+      ],
+      "owner": "mobile-primary",
+      "status": "OPEN"
+    },
+    {
+      "id": "WD-002",
+      "currentEvidence": "Mobile feed layout shift around 0.906 versus 0.1 budget",
+      "nativeRequirement": "Use stable skeleton/content geometry and assert visible layout-jump behavior in native",
+      "affectedLedgerIds": [
+        "R-005",
+        "X-013",
+        "X-022"
+      ],
+      "owner": "mobile-primary",
+      "status": "OPEN"
+    },
+    {
+      "id": "WD-003",
+      "currentEvidence": "Missing tracking icon across widths",
+      "nativeRequirement": "Supply verified accessible native icon and selected/unselected state",
+      "affectedLedgerIds": [
+        "R-011",
+        "X-005",
+        "X-017"
+      ],
+      "owner": "mobile-primary",
+      "status": "OPEN"
+    },
+    {
+      "id": "WD-004",
+      "currentEvidence": "Low tracking contrast",
+      "nativeRequirement": "Meet applicable contrast/non-color state requirements in both themes",
+      "affectedLedgerIds": [
+        "R-011",
+        "X-010"
+      ],
+      "owner": "mobile-primary",
+      "status": "OPEN"
+    },
+    {
+      "id": "WD-005",
+      "currentEvidence": "Refresh-token race/401 storm",
+      "nativeRequirement": "One process-locked native refresh lifecycle with concurrency/foreground tests",
+      "affectedLedgerIds": [
+        "X-003"
+      ],
+      "owner": "mobile-primary",
+      "status": "OPEN"
+    },
+    {
+      "id": "WD-006",
+      "currentEvidence": "One tracked-state request per feed card",
+      "nativeRequirement": "Batch/cache tracked state and enforce request-count/performance budget",
+      "affectedLedgerIds": [
+        "R-005",
+        "X-022"
+      ],
+      "owner": "mobile-primary",
+      "status": "OPEN"
+    },
+    {
+      "id": "WD-007",
+      "currentEvidence": "Ignored Search filter query from Tracking",
+      "nativeRequirement": "Implement a real typed filter handoff or remove the misleading parameter",
+      "affectedLedgerIds": [
+        "R-010",
+        "R-011"
+      ],
+      "owner": "mobile-primary",
+      "status": "OPEN"
+    },
+    {
+      "id": "WD-008",
+      "currentEvidence": "Tracking empty copy points to nonexistent Documents index",
+      "nativeRequirement": "Rewrite to the accepted Search/discovery destination through product decision",
+      "affectedLedgerIds": [
+        "R-011"
+      ],
+      "owner": "mobile-primary",
+      "status": "OPEN"
+    },
+    {
+      "id": "WD-009",
+      "currentEvidence": "Analytics policy says consent but PostHog initializes unconditionally and identifies by email",
+      "nativeRequirement": "Consent before initialization; no email identity property unless explicitly approved",
+      "affectedLedgerIds": [
+        "S-006",
+        "X-019"
+      ],
+      "owner": "mobile-primary",
+      "status": "OPEN"
+    },
+    {
+      "id": "WD-010",
+      "currentEvidence": "No portable CI evidence despite rich ignored local QA artifacts",
+      "nativeRequirement": "Produce deterministic CI artifacts with manifests and retention",
+      "affectedLedgerIds": [
+        "X-025"
+      ],
+      "owner": "mobile-primary",
+      "status": "OPEN"
+    }
+  ],
+  "visualBaselinePolicy": {
+    "figmaFileKey": "2OTY9cn6WwQM5j7cL3xnTj",
+    "figmaFileName": "Ryusei-Otsuka",
+    "precedence": [
+      "figma",
+      "frontend-design-record",
+      "deployed-behavior",
+      "source-code"
+    ],
+    "requiredVariants": [
+      "compact-phone",
+      "standard-or-large-phone",
+      "light",
+      "dark",
+      "100-percent-text",
+      "200-percent-text",
+      "loading",
+      "populated",
+      "empty",
+      "error",
+      "offline"
+    ],
+    "copyPolicy": "Do not copy a source screenshot until its fixture and visible content are reviewed as sanitized. Absolute source paths are read-only references, not mobile artifacts.",
+    "captureSchemaVersion": 1,
+    "unknownEvidencePolicy": "Unknown capture fields are null and keep the capture plus route BLOCKED or INCONCLUSIVE; unknown evidence can never satisfy READY."
+  },
+  "visualBaselines": [
+    {
+      "id": "R-001",
+      "webRoute": "/",
+      "sourceReference": "src/app/page.tsx, LandingView.tsx",
+      "figmaNodeIds": [],
+      "fixtureLabel": "UNAVAILABLE",
+      "sanitizationStatus": "NOT_APPLICABLE",
+      "status": "BLOCKED",
+      "owner": "design-operator",
+      "blockerId": "BL-P0-006",
+      "captures": [
+        {
+          "status": "UNAVAILABLE",
+          "imagePath": null,
+          "imageSha256": null,
+          "figmaNodeId": null,
+          "viewport": null,
+          "state": null,
+          "theme": null,
+          "fontScale": null,
+          "captureDate": null,
+          "fixtureId": null
+        }
+      ]
+    },
+    {
+      "id": "R-002",
+      "webRoute": "/signin",
+      "sourceReference": "src/app/signin/page.tsx, SignInView.tsx",
+      "figmaNodeIds": [],
+      "fixtureLabel": "UNAVAILABLE",
+      "sanitizationStatus": "NOT_APPLICABLE",
+      "status": "BLOCKED",
+      "owner": "design-operator",
+      "blockerId": "BL-P0-006",
+      "captures": [
+        {
+          "status": "UNAVAILABLE",
+          "imagePath": null,
+          "imageSha256": null,
+          "figmaNodeId": null,
+          "viewport": null,
+          "state": null,
+          "theme": null,
+          "fontScale": null,
+          "captureDate": null,
+          "fixtureId": null
+        }
+      ]
+    },
+    {
+      "id": "R-003",
+      "webRoute": "/reset-password",
+      "sourceReference": "ResetPasswordView.tsx",
+      "figmaNodeIds": [],
+      "fixtureLabel": "UNAVAILABLE",
+      "sanitizationStatus": "NOT_APPLICABLE",
+      "status": "BLOCKED",
+      "owner": "design-operator",
+      "blockerId": "BL-P0-006",
+      "captures": [
+        {
+          "status": "UNAVAILABLE",
+          "imagePath": null,
+          "imageSha256": null,
+          "figmaNodeId": null,
+          "viewport": null,
+          "state": null,
+          "theme": null,
+          "fontScale": null,
+          "captureDate": null,
+          "fixtureId": null
+        }
+      ]
+    },
+    {
+      "id": "R-004",
+      "webRoute": "/terms",
+      "sourceReference": "TermsView.tsx",
+      "figmaNodeIds": [],
+      "fixtureLabel": "UNAVAILABLE",
+      "sanitizationStatus": "NOT_APPLICABLE",
+      "status": "BLOCKED",
+      "owner": "design-operator",
+      "blockerId": "BL-P0-006",
+      "captures": [
+        {
+          "status": "UNAVAILABLE",
+          "imagePath": null,
+          "imageSha256": null,
+          "figmaNodeId": null,
+          "viewport": null,
+          "state": null,
+          "theme": null,
+          "fontScale": null,
+          "captureDate": null,
+          "fixtureId": null
+        }
+      ]
+    },
+    {
+      "id": "R-005",
+      "webRoute": "/feed",
+      "sourceReference": "src/app/feed/page.tsx, Feed.tsx; .qa/home/manifest.json",
+      "figmaNodeIds": [
+        "2011-88660"
+      ],
+      "fixtureLabel": "FIXTURE",
+      "sanitizationStatus": "INCONCLUSIVE",
+      "status": "BLOCKED",
+      "owner": "mobile-primary",
+      "blockerId": "BL-P0-006",
+      "captures": [
+        {
+          "status": "INCONCLUSIVE",
+          "imagePath": "/Users/omidebrahimi/Desktop/Projects/Aware Consumer/Front End /aware_app_next/.qa/home/figma/2011-88660.png",
+          "imageSha256": "0140ad64cf834c35ebc7265e0a9e56021811ed28d42bf0d2920b20ce1703e01c",
+          "figmaNodeId": "2011-88660",
+          "viewport": null,
+          "state": null,
+          "theme": null,
+          "fontScale": null,
+          "captureDate": null,
+          "fixtureId": null
+        }
+      ]
+    },
+    {
+      "id": "R-006",
+      "webRoute": "/gov_actions_feed",
+      "sourceReference": "GovActionsFeed.tsx; .qa/govactions/manifest.json",
+      "figmaNodeIds": [
+        "1359-33157"
+      ],
+      "fixtureLabel": "FIXTURE",
+      "sanitizationStatus": "INCONCLUSIVE",
+      "status": "BLOCKED",
+      "owner": "mobile-primary",
+      "blockerId": "BL-P0-006",
+      "captures": [
+        {
+          "status": "INCONCLUSIVE",
+          "imagePath": "/Users/omidebrahimi/Desktop/Projects/Aware Consumer/Front End /aware_app_next/.qa/govactions/figma/1359-33157.png",
+          "imageSha256": "4ca931c359def87f88eb10b8b50f8a601ce2a66172183d9337e176651507248c",
+          "figmaNodeId": "1359-33157",
+          "viewport": null,
+          "state": null,
+          "theme": null,
+          "fontScale": null,
+          "captureDate": null,
+          "fixtureId": null
+        }
+      ]
+    },
+    {
+      "id": "R-007",
+      "webRoute": "/documents/[id]",
+      "sourceReference": "Documents views; .qa/govactions/manifest.json",
+      "figmaNodeIds": [
+        "1359-33157",
+        "1364-33381",
+        "1373-25352",
+        "2045-43671"
+      ],
+      "fixtureLabel": "FIXTURE",
+      "sanitizationStatus": "INCONCLUSIVE",
+      "status": "BLOCKED",
+      "owner": "mobile-primary",
+      "blockerId": "BL-P0-006",
+      "captures": [
+        {
+          "status": "UNAVAILABLE",
+          "imagePath": null,
+          "imageSha256": null,
+          "figmaNodeId": null,
+          "viewport": null,
+          "state": null,
+          "theme": null,
+          "fontScale": null,
+          "captureDate": null,
+          "fixtureId": null
+        }
+      ]
+    },
+    {
+      "id": "R-008",
+      "webRoute": "/politicians",
+      "sourceReference": "PoliticianFeed.tsx; .qa/politician/manifest.json",
+      "figmaNodeIds": [],
+      "fixtureLabel": "UNAVAILABLE",
+      "sanitizationStatus": "NOT_APPLICABLE",
+      "status": "BLOCKED",
+      "owner": "design-operator",
+      "blockerId": "BL-P0-006",
+      "captures": [
+        {
+          "status": "UNAVAILABLE",
+          "imagePath": null,
+          "imageSha256": null,
+          "figmaNodeId": null,
+          "viewport": null,
+          "state": null,
+          "theme": null,
+          "fontScale": null,
+          "captureDate": null,
+          "fixtureId": null
+        }
+      ]
+    },
+    {
+      "id": "R-009",
+      "webRoute": "/politician/[id]",
+      "sourceReference": "PoliticianData.tsx and profile views; PoliticianData.tsx; .qa/politician/manifest.json",
+      "figmaNodeIds": [
+        "963-16838",
+        "2037-127696"
+      ],
+      "fixtureLabel": "FIXTURE",
+      "sanitizationStatus": "INCONCLUSIVE",
+      "status": "BLOCKED",
+      "owner": "mobile-primary",
+      "blockerId": "BL-P0-006",
+      "captures": [
+        {
+          "status": "INCONCLUSIVE",
+          "imagePath": "/Users/omidebrahimi/Desktop/Projects/Aware Consumer/Front End /aware_app_next/.qa/politician/figma/2037-127696.png",
+          "imageSha256": "4a32d7baf7a51dda06d47f0a4f8e56b11cf61ea0d9dcf973f7fb328ac17366d4",
+          "figmaNodeId": "2037-127696",
+          "viewport": null,
+          "state": null,
+          "theme": null,
+          "fontScale": null,
+          "captureDate": null,
+          "fixtureId": null
+        }
+      ]
+    },
+    {
+      "id": "R-010",
+      "webRoute": "/search",
+      "sourceReference": "SearchView.tsx, SearchResults.tsx; .qa/rankings/manifest.json",
+      "figmaNodeIds": [
+        "1316-30967"
+      ],
+      "fixtureLabel": "UNAVAILABLE",
+      "sanitizationStatus": "NOT_APPLICABLE",
+      "status": "BLOCKED",
+      "owner": "design-operator",
+      "blockerId": "BL-P0-006",
+      "captures": [
+        {
+          "status": "UNAVAILABLE",
+          "imagePath": null,
+          "imageSha256": null,
+          "figmaNodeId": null,
+          "viewport": null,
+          "state": null,
+          "theme": null,
+          "fontScale": null,
+          "captureDate": null,
+          "fixtureId": null
+        }
+      ]
+    },
+    {
+      "id": "R-011",
+      "webRoute": "/tracking",
+      "sourceReference": "TrackingView.tsx; .qa/shells/manifest.json",
+      "figmaNodeIds": [],
+      "fixtureLabel": "UNAVAILABLE",
+      "sanitizationStatus": "NOT_APPLICABLE",
+      "status": "BLOCKED",
+      "owner": "design-operator",
+      "blockerId": "BL-P0-006",
+      "captures": [
+        {
+          "status": "UNAVAILABLE",
+          "imagePath": null,
+          "imageSha256": null,
+          "figmaNodeId": null,
+          "viewport": null,
+          "state": null,
+          "theme": null,
+          "fontScale": null,
+          "captureDate": null,
+          "fixtureId": null
+        }
+      ]
+    },
+    {
+      "id": "R-012",
+      "webRoute": "/power_rankings",
+      "sourceReference": "UserRanking.tsx; .qa/rankings/manifest.json",
+      "figmaNodeIds": [
+        "2014-99887"
+      ],
+      "fixtureLabel": "FIXTURE",
+      "sanitizationStatus": "INCONCLUSIVE",
+      "status": "BLOCKED",
+      "owner": "mobile-primary",
+      "blockerId": "BL-P0-006",
+      "captures": [
+        {
+          "status": "INCONCLUSIVE",
+          "imagePath": "/Users/omidebrahimi/Desktop/Projects/Aware Consumer/Front End /aware_app_next/.qa/rankings/figma/2014-99887.png",
+          "imageSha256": "9d81bf2a186dd793b46738b1ebd9e6e3ce935f6c0656f361656d3c29efa0c9f3",
+          "figmaNodeId": "2014-99887",
+          "viewport": null,
+          "state": null,
+          "theme": null,
+          "fontScale": null,
+          "captureDate": null,
+          "fixtureId": null
+        }
+      ]
+    },
+    {
+      "id": "R-013",
+      "webRoute": "/settings",
+      "sourceReference": "UserProfile.tsx; .qa/settings/manifest.json",
+      "figmaNodeIds": [
+        "1745-41987",
+        "2014-94555"
+      ],
+      "fixtureLabel": "FIXTURE",
+      "sanitizationStatus": "INCONCLUSIVE",
+      "status": "BLOCKED",
+      "owner": "mobile-primary",
+      "blockerId": "BL-P0-006",
+      "captures": [
+        {
+          "status": "INCONCLUSIVE",
+          "imagePath": "/Users/omidebrahimi/Desktop/Projects/Aware Consumer/Front End /aware_app_next/.qa/settings/figma/1745-41987.png",
+          "imageSha256": "3602dfd68533f84081651d1ab42c242c547057562648f02649f04d384705379b",
+          "figmaNodeId": "1745-41987",
+          "viewport": null,
+          "state": null,
+          "theme": null,
+          "fontScale": null,
+          "captureDate": null,
+          "fixtureId": null
+        }
+      ]
+    },
+    {
+      "id": "R-014",
+      "webRoute": "/settings/profile-card",
+      "sourceReference": "EditProfileCardView.tsx; .qa/settings/manifest.json",
+      "figmaNodeIds": [
+        "1746-42590",
+        "2014-95987"
+      ],
+      "fixtureLabel": "UNAVAILABLE",
+      "sanitizationStatus": "NOT_APPLICABLE",
+      "status": "BLOCKED",
+      "owner": "design-operator",
+      "blockerId": "BL-P0-006",
+      "captures": [
+        {
+          "status": "UNAVAILABLE",
+          "imagePath": null,
+          "imageSha256": null,
+          "figmaNodeId": null,
+          "viewport": null,
+          "state": null,
+          "theme": null,
+          "fontScale": null,
+          "captureDate": null,
+          "fixtureId": null
+        }
+      ]
+    },
+    {
+      "id": "R-015",
+      "webRoute": "/onboarding",
+      "sourceReference": "src/app/onboarding/page.tsx; .qa/onboarding/manifest.json",
+      "figmaNodeIds": [
+        "716-13791",
+        "715-11863"
+      ],
+      "fixtureLabel": "FIXTURE",
+      "sanitizationStatus": "INCONCLUSIVE",
+      "status": "BLOCKED",
+      "owner": "mobile-primary",
+      "blockerId": "BL-P0-006",
+      "captures": [
+        {
+          "status": "UNAVAILABLE",
+          "imagePath": null,
+          "imageSha256": null,
+          "figmaNodeId": null,
+          "viewport": null,
+          "state": null,
+          "theme": null,
+          "fontScale": null,
+          "captureDate": null,
+          "fixtureId": null
+        }
+      ]
+    },
+    {
+      "id": "R-016",
+      "webRoute": "/onboarding/name",
+      "sourceReference": "NameStep; DESIGN.md onboarding node index",
+      "figmaNodeIds": [
+        "734-11013",
+        "2030-110536"
+      ],
+      "fixtureLabel": "FIXTURE",
+      "sanitizationStatus": "INCONCLUSIVE",
+      "status": "BLOCKED",
+      "owner": "mobile-primary",
+      "blockerId": "BL-P0-006",
+      "captures": [
+        {
+          "status": "INCONCLUSIVE",
+          "imagePath": "/Users/omidebrahimi/Desktop/Projects/Aware Consumer/Front End /aware_app_next/.qa/onboarding/figma/734-11013.png",
+          "imageSha256": "3215d262e3add34b9aad2ce38d9600fc13cdc78c7be33559f0b67abec98c5279",
+          "figmaNodeId": "734-11013",
+          "viewport": null,
+          "state": null,
+          "theme": null,
+          "fontScale": null,
+          "captureDate": null,
+          "fixtureId": null
+        },
+        {
+          "status": "INCONCLUSIVE",
+          "imagePath": "/Users/omidebrahimi/Desktop/Projects/Aware Consumer/Front End /aware_app_next/.qa/onboarding/figma/2030-110536.png",
+          "imageSha256": "d9f58de2de486dd4a5c99e04b477c5761ee96fb35aa6bb462d6fb01f1f8369fd",
+          "figmaNodeId": "2030-110536",
+          "viewport": null,
+          "state": null,
+          "theme": null,
+          "fontScale": null,
+          "captureDate": null,
+          "fixtureId": null
+        }
+      ]
+    },
+    {
+      "id": "R-017",
+      "webRoute": "/onboarding/location",
+      "sourceReference": "LocationStep; DESIGN.md onboarding node index",
+      "figmaNodeIds": [
+        "734-11015",
+        "2030-110538"
+      ],
+      "fixtureLabel": "FIXTURE",
+      "sanitizationStatus": "INCONCLUSIVE",
+      "status": "BLOCKED",
+      "owner": "mobile-primary",
+      "blockerId": "BL-P0-006",
+      "captures": [
+        {
+          "status": "INCONCLUSIVE",
+          "imagePath": "/Users/omidebrahimi/Desktop/Projects/Aware Consumer/Front End /aware_app_next/.qa/onboarding/figma/734-11015.png",
+          "imageSha256": "4e431ff2735ac200727caf9b71a56f53accc731ad77e4e3a549f75207e635740",
+          "figmaNodeId": "734-11015",
+          "viewport": null,
+          "state": null,
+          "theme": null,
+          "fontScale": null,
+          "captureDate": null,
+          "fixtureId": null
+        },
+        {
+          "status": "INCONCLUSIVE",
+          "imagePath": "/Users/omidebrahimi/Desktop/Projects/Aware Consumer/Front End /aware_app_next/.qa/onboarding/figma/2030-110538.png",
+          "imageSha256": "f2db60b2685f774065de999bda81142099352ed677a89f7f42c82dc66d008379",
+          "figmaNodeId": "2030-110538",
+          "viewport": null,
+          "state": null,
+          "theme": null,
+          "fontScale": null,
+          "captureDate": null,
+          "fixtureId": null
+        }
+      ]
+    },
+    {
+      "id": "R-018",
+      "webRoute": "/onboarding/interests",
+      "sourceReference": "InterestsStep; DESIGN.md onboarding node index",
+      "figmaNodeIds": [
+        "734-11017",
+        "2030-110703"
+      ],
+      "fixtureLabel": "FIXTURE",
+      "sanitizationStatus": "INCONCLUSIVE",
+      "status": "BLOCKED",
+      "owner": "mobile-primary",
+      "blockerId": "BL-P0-006",
+      "captures": [
+        {
+          "status": "INCONCLUSIVE",
+          "imagePath": "/Users/omidebrahimi/Desktop/Projects/Aware Consumer/Front End /aware_app_next/.qa/onboarding/figma/734-11017.png",
+          "imageSha256": "ad7ab5947b211f9fbfde7d22f01f4ba18d464f94c7bfbd188989e06744e85bc5",
+          "figmaNodeId": "734-11017",
+          "viewport": null,
+          "state": null,
+          "theme": null,
+          "fontScale": null,
+          "captureDate": null,
+          "fixtureId": null
+        },
+        {
+          "status": "INCONCLUSIVE",
+          "imagePath": "/Users/omidebrahimi/Desktop/Projects/Aware Consumer/Front End /aware_app_next/.qa/onboarding/figma/2030-110703.png",
+          "imageSha256": "30d58f38a9015356bb2947de50de734b1eb5a04f54a9af64ba83d243736c5335",
+          "figmaNodeId": "2030-110703",
+          "viewport": null,
+          "state": null,
+          "theme": null,
+          "fontScale": null,
+          "captureDate": null,
+          "fixtureId": null
+        }
+      ]
+    },
+    {
+      "id": "R-019",
+      "webRoute": "/onboarding/ideology",
+      "sourceReference": "IdeologyStep; DESIGN.md onboarding node index",
+      "figmaNodeIds": [
+        "734-11019",
+        "2030-110910"
+      ],
+      "fixtureLabel": "FIXTURE",
+      "sanitizationStatus": "INCONCLUSIVE",
+      "status": "BLOCKED",
+      "owner": "mobile-primary",
+      "blockerId": "BL-P0-006",
+      "captures": [
+        {
+          "status": "INCONCLUSIVE",
+          "imagePath": "/Users/omidebrahimi/Desktop/Projects/Aware Consumer/Front End /aware_app_next/.qa/onboarding/figma/734-11019.png",
+          "imageSha256": "ee11171e84a5739181162864dc739c2ea854ba3f525025e6fd7250d8e62dc4a9",
+          "figmaNodeId": "734-11019",
+          "viewport": null,
+          "state": null,
+          "theme": null,
+          "fontScale": null,
+          "captureDate": null,
+          "fixtureId": null
+        },
+        {
+          "status": "INCONCLUSIVE",
+          "imagePath": "/Users/omidebrahimi/Desktop/Projects/Aware Consumer/Front End /aware_app_next/.qa/onboarding/figma/2030-110910.png",
+          "imageSha256": "5cc30c0ab8a173fd26a7f559dbb591fd271517833e2ee4d14ce08015e558f0c7",
+          "figmaNodeId": "2030-110910",
+          "viewport": null,
+          "state": null,
+          "theme": null,
+          "fontScale": null,
+          "captureDate": null,
+          "fixtureId": null
+        }
+      ]
+    },
+    {
+      "id": "R-020",
+      "webRoute": "/onboarding/occupation",
+      "sourceReference": "OccupationStep; DESIGN.md onboarding node index",
+      "figmaNodeIds": [
+        "734-11026",
+        "2030-111141"
+      ],
+      "fixtureLabel": "FIXTURE",
+      "sanitizationStatus": "INCONCLUSIVE",
+      "status": "BLOCKED",
+      "owner": "mobile-primary",
+      "blockerId": "BL-P0-006",
+      "captures": [
+        {
+          "status": "INCONCLUSIVE",
+          "imagePath": "/Users/omidebrahimi/Desktop/Projects/Aware Consumer/Front End /aware_app_next/.qa/onboarding/figma/734-11026.png",
+          "imageSha256": "a82ce537d09bc5ea674d6d5ea70d16a247ad27e3aea083f3e99c942d14c66cd7",
+          "figmaNodeId": "734-11026",
+          "viewport": null,
+          "state": null,
+          "theme": null,
+          "fontScale": null,
+          "captureDate": null,
+          "fixtureId": null
+        },
+        {
+          "status": "INCONCLUSIVE",
+          "imagePath": "/Users/omidebrahimi/Desktop/Projects/Aware Consumer/Front End /aware_app_next/.qa/onboarding/figma/2030-111141.png",
+          "imageSha256": "26cfcbd62d83e8ac557b622828cb4215bdbd9810c6b4816173cb91a5d54debf4",
+          "figmaNodeId": "2030-111141",
+          "viewport": null,
+          "state": null,
+          "theme": null,
+          "fontScale": null,
+          "captureDate": null,
+          "fixtureId": null
+        }
+      ]
+    },
+    {
+      "id": "R-021",
+      "webRoute": "/onboarding/about-you",
+      "sourceReference": "AboutYouStep; DESIGN.md onboarding node index",
+      "figmaNodeIds": [
+        "734-11211",
+        "2030-111742"
+      ],
+      "fixtureLabel": "FIXTURE",
+      "sanitizationStatus": "INCONCLUSIVE",
+      "status": "BLOCKED",
+      "owner": "mobile-primary",
+      "blockerId": "BL-P0-006",
+      "captures": [
+        {
+          "status": "INCONCLUSIVE",
+          "imagePath": "/Users/omidebrahimi/Desktop/Projects/Aware Consumer/Front End /aware_app_next/.qa/onboarding/figma/734-11211.png",
+          "imageSha256": "a0b1fbf90c5a3225fec54367d258110736627745ea23c3f24f9b0dd3cb51b3e6",
+          "figmaNodeId": "734-11211",
+          "viewport": null,
+          "state": null,
+          "theme": null,
+          "fontScale": null,
+          "captureDate": null,
+          "fixtureId": null
+        },
+        {
+          "status": "INCONCLUSIVE",
+          "imagePath": "/Users/omidebrahimi/Desktop/Projects/Aware Consumer/Front End /aware_app_next/.qa/onboarding/figma/2030-111742.png",
+          "imageSha256": "dbd84f21e1948b9b3bf70fdfce3516447f8995ffb533eeb1cd8e096c660db325",
+          "figmaNodeId": "2030-111742",
+          "viewport": null,
+          "state": null,
+          "theme": null,
+          "fontScale": null,
+          "captureDate": null,
+          "fixtureId": null
+        }
+      ]
+    },
+    {
+      "id": "R-022",
+      "webRoute": "/onboarding/avatar",
+      "sourceReference": "AvatarStep; DESIGN.md onboarding node index",
+      "figmaNodeIds": [
+        "757-13308",
+        "2030-111948"
+      ],
+      "fixtureLabel": "FIXTURE",
+      "sanitizationStatus": "INCONCLUSIVE",
+      "status": "BLOCKED",
+      "owner": "mobile-primary",
+      "blockerId": "BL-P0-006",
+      "captures": [
+        {
+          "status": "INCONCLUSIVE",
+          "imagePath": "/Users/omidebrahimi/Desktop/Projects/Aware Consumer/Front End /aware_app_next/.qa/onboarding/figma/757-13308.png",
+          "imageSha256": "a60d421b46cdb93285d3f86a169dfe2240b821d506a60934779fd5d7dde63f80",
+          "figmaNodeId": "757-13308",
+          "viewport": null,
+          "state": null,
+          "theme": null,
+          "fontScale": null,
+          "captureDate": null,
+          "fixtureId": null
+        },
+        {
+          "status": "INCONCLUSIVE",
+          "imagePath": "/Users/omidebrahimi/Desktop/Projects/Aware Consumer/Front End /aware_app_next/.qa/onboarding/figma/2030-111948.png",
+          "imageSha256": "f549cc9cc2d802881030c3bccfc4b4f88e81205ea25e5d8b39c60070b922b89f",
+          "figmaNodeId": "2030-111948",
+          "viewport": null,
+          "state": null,
+          "theme": null,
+          "fontScale": null,
+          "captureDate": null,
+          "fixtureId": null
+        }
+      ]
+    },
+    {
+      "id": "R-023",
+      "webRoute": "/onboarding/complete",
+      "sourceReference": "CompleteStep; DESIGN.md onboarding node index",
+      "figmaNodeIds": [
+        "776-14088",
+        "2030-112144",
+        "2030-112729"
+      ],
+      "fixtureLabel": "FIXTURE",
+      "sanitizationStatus": "INCONCLUSIVE",
+      "status": "BLOCKED",
+      "owner": "mobile-primary",
+      "blockerId": "BL-P0-006",
+      "captures": [
+        {
+          "status": "INCONCLUSIVE",
+          "imagePath": "/Users/omidebrahimi/Desktop/Projects/Aware Consumer/Front End /aware_app_next/.qa/onboarding/figma/776-14088.png",
+          "imageSha256": "2196bc69ce6e20418be4361b32bfe32d51fed73b3577cc0f78e1efcc6ebc3f80",
+          "figmaNodeId": "776-14088",
+          "viewport": null,
+          "state": null,
+          "theme": null,
+          "fontScale": null,
+          "captureDate": null,
+          "fixtureId": null
+        },
+        {
+          "status": "INCONCLUSIVE",
+          "imagePath": "/Users/omidebrahimi/Desktop/Projects/Aware Consumer/Front End /aware_app_next/.qa/onboarding/figma/2030-112144.png",
+          "imageSha256": "0388409c9f447c7cbb43664a7d61af0cb9808881667db9506ad071c8eb9f32f0",
+          "figmaNodeId": "2030-112144",
+          "viewport": null,
+          "state": null,
+          "theme": null,
+          "fontScale": null,
+          "captureDate": null,
+          "fixtureId": null
+        },
+        {
+          "status": "INCONCLUSIVE",
+          "imagePath": "/Users/omidebrahimi/Desktop/Projects/Aware Consumer/Front End /aware_app_next/.qa/onboarding/figma/2030-112729.png",
+          "imageSha256": "43de2492be44cd0ed4ebd494354bc91d8b1022b18d488cfa73a92d2ab1a03b05",
+          "figmaNodeId": "2030-112729",
+          "viewport": null,
+          "state": null,
+          "theme": null,
+          "fontScale": null,
+          "captureDate": null,
+          "fixtureId": null
+        }
+      ]
+    }
+  ],
+  "contractFixtures": [
+    {
+      "id": "CF-AUTH-001",
+      "surface": "Supabase Auth",
+      "operations": [
+        "email-sign-up",
+        "email-sign-in",
+        "oauth-pkce",
+        "password-recovery",
+        "refresh",
+        "logout"
+      ],
+      "provenance": [
+        "frontend auth call sites",
+        "docs/CONTRACT_SURFACE_AUDIT.md AC-AUTH-001 and AC-AUTH-002",
+        "authorized Supabase project configuration"
+      ],
+      "truth": "UNAVAILABLE",
+      "fixturePaths": [],
+      "sanitizationStatus": "NOT_APPLICABLE",
+      "status": "BLOCKED",
+      "owner": "backend-operator",
+      "blockerId": "BL-P0-004"
+    },
+    {
+      "id": "CF-DATA-001",
+      "surface": "Supabase PostgREST and RPC",
+      "operations": [
+        "profile",
+        "onboarding",
+        "zip-lookup",
+        "settings",
+        "visibility",
+        "tracking"
+      ],
+      "provenance": [
+        "frontend call sites",
+        "backend migrations",
+        "docs/CONTRACT_SURFACE_AUDIT.md AC-USR-001 through AC-USR-003 and AC-DB-001 through AC-DB-002",
+        "authorized deployed schema and RLS"
+      ],
+      "truth": "UNAVAILABLE",
+      "fixturePaths": [],
+      "sanitizationStatus": "NOT_APPLICABLE",
+      "status": "BLOCKED",
+      "owner": "backend-operator",
+      "blockerId": "BL-P0-007"
+    },
+    {
+      "id": "CF-EDGE-001",
+      "surface": "Supabase Edge Functions",
+      "operations": [
+        "feeds",
+        "documents",
+        "politicians",
+        "search",
+        "tracking",
+        "rankings",
+        "account-deletion"
+      ],
+      "provenance": [
+        "frontend invoke call sites",
+        "backend function sources",
+        "docs/CONTRACT_SURFACE_AUDIT.md AC-PUB-001 through AC-PUB-004, AC-USR-002, AC-DEL-001, AC-FIX-001, AC-ADM-001, and AC-UNK-001",
+        "authorized deployed function inventory"
+      ],
+      "truth": "UNAVAILABLE",
+      "fixturePaths": [],
+      "sanitizationStatus": "NOT_APPLICABLE",
+      "status": "BLOCKED",
+      "owner": "backend-operator",
+      "blockerId": "BL-P0-007"
+    },
+    {
+      "id": "CF-STORAGE-001",
+      "surface": "Supabase Storage",
+      "operations": [
+        "avatar-upload",
+        "avatar-read",
+        "avatar-delete"
+      ],
+      "provenance": [
+        "frontend avatar call sites",
+        "docs/CONTRACT_SURFACE_AUDIT.md AC-STO-001",
+        "authorized storage policy inventory"
+      ],
+      "truth": "UNAVAILABLE",
+      "fixturePaths": [],
+      "sanitizationStatus": "NOT_APPLICABLE",
+      "status": "BLOCKED",
+      "owner": "backend-operator",
+      "blockerId": "BL-P0-007"
+    },
+    {
+      "id": "CF-REALTIME-001",
+      "surface": "Supabase Realtime",
+      "operations": [
+        "personal-analysis-completion",
+        "contact-email-completion"
+      ],
+      "provenance": [
+        "frontend subscriptions",
+        "docs/CONTRACT_SURFACE_AUDIT.md AC-RT-001 and AC-RT-002",
+        "authorized deployed table and publication inventory"
+      ],
+      "truth": "UNAVAILABLE",
+      "fixturePaths": [],
+      "sanitizationStatus": "NOT_APPLICABLE",
+      "status": "BLOCKED",
+      "owner": "backend-operator",
+      "blockerId": "BL-P0-007"
+    },
+    {
+      "id": "CF-FASTAPI-001",
+      "surface": "FastAPI user routes",
+      "operations": [
+        "personal-analysis",
+        "contact-reasons",
+        "contact-email",
+        "impact-and-vote-helpers"
+      ],
+      "provenance": [
+        "frontend transport call sites",
+        "backend route sources",
+        "docs/CONTRACT_SURFACE_AUDIT.md AC-RT-001, AC-RT-002, AC-API-001, and AC-PRV-001 through AC-PRV-005",
+        "authorized deployed route probes"
+      ],
+      "truth": "UNAVAILABLE",
+      "fixturePaths": [],
+      "sanitizationStatus": "NOT_APPLICABLE",
+      "status": "BLOCKED",
+      "owner": "backend-operator",
+      "blockerId": "BL-P0-007"
+    }
+  ],
+  "blockers": [
+    {
+      "id": "BL-P0-001",
+      "category": "identity",
+      "dependency": "Final Expo owner/project, slug, custom scheme, iOS bundle identifier, and Android application ID are not operator-confirmed",
+      "owner": "operator",
+      "affectedLedgerIds": [
+        "X-004",
+        "X-025",
+        "X-026"
+      ],
+      "status": "OPEN",
+      "smallestOperatorAction": "Confirm the production app identity and Expo organization/project ownership",
+      "evidence": [
+        "docs/PHASE_0_READINESS.md records that the app identity and environment tuple are not operator-confirmed."
+      ],
+      "workCompleted": [
+        "The required slug, scheme, bundle ID, application ID, EAS owner/project, and environments are enumerated."
+      ],
+      "safeAlternativesExhausted": [
+        "Store identity, signing ownership, and deep-link namespaces cannot be inferred safely."
+      ]
+    },
+    {
+      "id": "BL-P0-002",
+      "category": "apple-account",
+      "dependency": "Apple Developer and App Store Connect enrollment, agreements, signing ownership, and 2FA readiness are unverified",
+      "owner": "operator",
+      "affectedLedgerIds": [
+        "R-002",
+        "X-004",
+        "X-025",
+        "X-026"
+      ],
+      "status": "OPEN",
+      "smallestOperatorAction": "Confirm the Apple team and App Store Connect access when signing or provider configuration begins",
+      "evidence": [
+        "docs/PHASE_0_READINESS.md records Apple enrollment, agreements, roles, signing, and 2FA as unverified."
+      ],
+      "workCompleted": [
+        "The Apple account, signing, provider, device, and review prerequisites are enumerated."
+      ],
+      "safeAlternativesExhausted": [
+        "Account enrollment, agreements, roles, signing authority, and 2FA require operator interaction."
+      ]
+    },
+    {
+      "id": "BL-P0-003",
+      "category": "google-account",
+      "dependency": "Google Play Console enrollment, Play App Signing ownership, tester eligibility, and package ownership are unverified",
+      "owner": "operator",
+      "affectedLedgerIds": [
+        "X-025",
+        "X-026"
+      ],
+      "status": "OPEN",
+      "smallestOperatorAction": "Confirm Play Console account type, enrollment date, package ownership, and tester availability",
+      "evidence": [
+        "docs/PHASE_0_READINESS.md records Play enrollment, signing ownership, tester eligibility, and package ownership as unverified."
+      ],
+      "workCompleted": [
+        "The Play account, signing, tester, device, and review prerequisites are enumerated."
+      ],
+      "safeAlternativesExhausted": [
+        "Console ownership, account eligibility, tester enrollment, and signing authority cannot be inferred locally."
+      ]
+    },
+    {
+      "id": "BL-P0-004",
+      "category": "environment",
+      "dependency": "No approved development/staging public configuration or disposable test accounts are available in the mobile repository",
+      "owner": "operator",
+      "affectedLedgerIds": [
+        "R-001",
+        "R-002",
+        "R-003",
+        "X-003",
+        "X-004",
+        "X-006"
+      ],
+      "status": "OPEN",
+      "smallestOperatorAction": "Provide public configuration through a secure local mechanism and authorize disposable staging accounts; do not send secrets in chat",
+      "evidence": [
+        "No approved development or staging public configuration or disposable-account evidence is recorded."
+      ],
+      "workCompleted": [
+        "The public-only configuration boundary and disposable-account requirement are documented."
+      ],
+      "safeAlternativesExhausted": [
+        "Credentials, sessions, production data, and private configuration cannot be copied from either source repository."
+      ]
+    },
+    {
+      "id": "BL-P0-005",
+      "category": "auth-provider",
+      "dependency": "Supabase redirect allowlisting and Apple/Google provider and account-linking configuration require dashboard authority",
+      "owner": "operator",
+      "affectedLedgerIds": [
+        "R-002",
+        "R-003",
+        "X-004"
+      ],
+      "status": "OPEN",
+      "smallestOperatorAction": "Approve provider scope and configure development, preview, and production callbacks when identifiers are final",
+      "evidence": [
+        "Supabase, Apple, and Google callback/provider configuration has no authorized dashboard evidence."
+      ],
+      "workCompleted": [
+        "The PKCE, redirect allowlist, provider, and account-linking requirements are documented."
+      ],
+      "safeAlternativesExhausted": [
+        "Provider secrets and dashboard changes require authorized account access and final application identifiers."
+      ]
+    },
+    {
+      "id": "BL-P0-006",
+      "category": "design-evidence",
+      "dependency": "Live Figma node mapping and sanitization of existing source QA screenshots have not been independently verified for every route",
+      "owner": "design-operator",
+      "affectedLedgerIds": [
+        "R-001",
+        "R-002",
+        "R-003",
+        "R-004",
+        "R-005",
+        "R-006",
+        "R-007",
+        "R-008",
+        "R-009",
+        "R-010",
+        "R-011",
+        "R-012",
+        "R-013",
+        "R-014",
+        "R-015",
+        "R-016",
+        "R-017",
+        "R-018",
+        "R-019",
+        "R-020",
+        "R-021",
+        "R-022",
+        "R-023"
+      ],
+      "status": "OPEN",
+      "smallestOperatorAction": "Grant or confirm live Figma mapping access and approve sanitized fixture identities before baseline images are copied",
+      "evidence": [
+        "Every route baseline is BLOCKED and every retained source capture is explicitly INCONCLUSIVE or UNAVAILABLE."
+      ],
+      "workCompleted": [
+        "All 23 route IDs, source routes, source references, Figma node candidates, image paths, and source-image hashes are inventoried."
+      ],
+      "safeAlternativesExhausted": [
+        "Unknown viewport, state, theme, font scale, capture date, fixture identity, or sanitization cannot be inferred from a filename or source path."
+      ]
+    },
+    {
+      "id": "BL-P0-007",
+      "category": "backend-security",
+      "dependency": "Deployed contracts, staging ownership, async route availability, RLS/authorization, deletion completeness including Sign in with Apple server-token revocation when enabled, and P0/P1 remediation remain unverified",
+      "owner": "backend-operator",
+      "affectedLedgerIds": [
+        "D-011",
+        "D-012",
+        "S-008",
+        "X-014",
+        "X-016",
+        "X-021",
+        "X-027"
+      ],
+      "status": "OPEN",
+      "smallestOperatorAction": "Authorize a separate backend hardening/staging track and name its owner",
+      "evidence": [
+        "docs/backend-security-release-checklist.json is the machine authority and docs/BACKEND_SECURITY_RELEASE_CHECKLIST.md is its checked mirror; both record 12 stop-ship rows as BLOCKED / UNVERIFIED with backend owner UNASSIGNED, separate authorization NOT_AUTHORIZED, and staging revision UNSET.",
+        "All six contract inventories are UNAVAILABLE and BLOCKED; deployed revision, RLS, async, deletion, provider-revocation, and P0/P1 proof is absent."
+      ],
+      "workCompleted": [
+        "The read-only source surface is classified in docs/CONTRACT_SURFACE_AUDIT.md, including candidate, fixture-only, forbidden, private, and deployed-unknown contracts; all six sanitized fixture families remain unavailable.",
+        "The required Phase 0 backend security release checklist is open at docs/backend-security-release-checklist.json with a checked mirror at docs/BACKEND_SECURITY_RELEASE_CHECKLIST.md, without claiming backend authorization or deployed verification."
+      ],
+      "safeAlternativesExhausted": [
+        "Mocks and immutable source inspection cannot prove deployed authorization, durability, migration, deletion/provider-revocation, or remediation state."
+      ]
+    },
+    {
+      "id": "BL-P0-008",
+      "category": "legal-and-store",
+      "dependency": "Current public Privacy, support, Terms, and external deletion URLs and legal/store owners are unconfirmed",
+      "owner": "operator",
+      "affectedLedgerIds": [
+        "R-004",
+        "S-009",
+        "X-026",
+        "X-028",
+        "X-029"
+      ],
+      "status": "OPEN",
+      "smallestOperatorAction": "Provide approved public URLs and identify the owner for privacy, AI, government-information, and store declarations",
+      "evidence": [
+        "Approved public Privacy, support, Terms, deletion URLs, and legal/store ownership are not recorded."
+      ],
+      "workCompleted": [
+        "The privacy, AI, government-information, deletion, support, and store declaration dependencies are enumerated."
+      ],
+      "safeAlternativesExhausted": [
+        "Legal text, public URLs, processor obligations, and store declarations require the responsible owner."
+      ]
+    },
+    {
+      "id": "BL-P0-009",
+      "category": "device-and-toolchain",
+      "dependency": "Both local native build paths and required physical-device evidence are not yet proven",
+      "owner": "operator-and-mobile-primary",
+      "affectedLedgerIds": [
+        "X-007",
+        "X-008",
+        "X-022",
+        "X-024",
+        "X-025"
+      ],
+      "status": "OPEN",
+      "smallestOperatorAction": "Complete the interactive full-Xcode install/license flow, review and accept the Android SDK license terms, and provide required physical-device access",
+      "evidence": [
+        "docs/PHASE_0_READINESS.md records the isolated pinned Node/npm/JDK/Maestro tools, the unavailable iOS and Android platform paths, the Android license boundary, and missing physical-device proof.",
+        "docs/toolchains/phase0-toolchains.json records exact public release URLs, hashes, local artifact paths, and the unresolved Android SDK license prerequisite."
+      ],
+      "workCompleted": [
+        "Local Xcode, simulator, Android SDK/emulator, and physical-device prerequisites were audited without changing system tooling.",
+        "Exact Node 22.23.1, npm 10.9.8, Temurin JDK 17.0.19+10, and Maestro 2.6.1 release artifacts were checksum-verified and executed from ignored workspace paths."
+      ],
+      "safeAlternativesExhausted": [
+        "Full Xcode installation/licensing and Android SDK license acceptance require operator action; the agent did not bypass either legal or interactive prerequisite."
+      ]
+    },
+    {
+      "id": "BL-P0-010",
+      "category": "product-decisions",
+      "dependency": "ADR-005, ADR-006, ADR-008, and ADR-010 are Proposed pending explicit operator, product, or store approval; the decided ADR-002 architecture still requires implementation and device evidence before dependent rows can advance",
+      "owner": "mobile-primary-and-operator",
+      "affectedLedgerIds": [
+        "R-001",
+        "R-002",
+        "R-003",
+        "R-004",
+        "R-005",
+        "R-006",
+        "R-007",
+        "R-008",
+        "R-009",
+        "R-010",
+        "R-011",
+        "R-012",
+        "R-013",
+        "R-017",
+        "P-002",
+        "P-003",
+        "P-005",
+        "P-009",
+        "Q-005",
+        "S-008",
+        "S-009",
+        "X-003",
+        "X-004",
+        "X-005",
+        "X-006",
+        "X-007",
+        "X-008",
+        "X-009",
+        "X-010",
+        "X-011",
+        "X-012",
+        "X-018",
+        "X-021",
+        "X-024",
+        "X-025",
+        "X-026",
+        "X-028",
+        "X-029",
+        "X-030",
+        "DEC-001",
+        "DEC-002",
+        "DEC-003",
+        "DEC-004",
+        "DEC-005",
+        "DEC-006",
+        "DEC-007",
+        "DEC-008",
+        "DEC-009",
+        "DEC-010",
+        "DEC-011",
+        "DEC-012"
+      ],
+      "status": "OPEN",
+      "smallestOperatorAction": "Approve or revise ADR-005, ADR-006, ADR-008, and ADR-010",
+      "evidence": [
+        "docs/adr/README.md is the ADR status authority; material product/store decisions remain Proposed pending explicit approval."
+      ],
+      "workCompleted": [
+        "ADR-002 records the decided secure-storage architecture without claiming implementation verification; evidence-based recommendations are recorded for providers, fixture scope, navigation, analytics, and supported platform/store policy."
+      ],
+      "safeAlternativesExhausted": [
+        "Material navigation, provider, release-scope, and store choices cannot be treated as approved by inference."
+      ]
+    }
+  ]
+}

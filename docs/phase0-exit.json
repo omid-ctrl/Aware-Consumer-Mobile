@@ -1,0 +1,101 @@
+{
+  "$schema": "schemas/phase0-exit.schema.json",
+  "version": 1,
+  "kind": "aware-consumer-phase0-exit-record",
+  "evaluatedAt": "2026-08-09",
+  "criteria": [
+    {
+      "id": "P0-EXIT-001",
+      "area": "identity-accounts-environments",
+      "disposition": "BLOCKED",
+      "owner": "operator",
+      "blockerIds": [
+        "BL-P0-001",
+        "BL-P0-002",
+        "BL-P0-003",
+        "BL-P0-004",
+        "BL-P0-005",
+        "BL-P0-008"
+      ],
+      "externalBlockerKind": "ACCOUNT_AUTHORITY_REQUIRED",
+      "evidence": [
+        "docs/phase0-baseline.json keeps the six identity, account, environment, provider, and legal/store blockers OPEN."
+      ],
+      "smallestNextAction": "Operator confirms the app identity/environment tuple, account ownership, provider configuration authority, public URLs, and legal/store owners."
+    },
+    {
+      "id": "P0-EXIT-002",
+      "area": "ios-platform-path",
+      "disposition": "OPERATOR_BLOCKED",
+      "owner": "operator",
+      "blockerIds": ["BL-P0-009"],
+      "externalBlockerKind": "INTERACTIVE_XCODE_INSTALL_OR_LICENSE",
+      "evidence": [
+        "docs/PHASE_0_READINESS.md records Apple Command Line Tools only, no full Xcode application, no iOS SDK, and no simulator runtime."
+      ],
+      "smallestNextAction": "Operator completes the full Xcode install, license/first-launch flow, and one supported simulator runtime."
+    },
+    {
+      "id": "P0-EXIT-003",
+      "area": "android-platform-path",
+      "disposition": "OPERATOR_BLOCKED",
+      "owner": "operator-and-mobile-primary",
+      "blockerIds": ["BL-P0-009"],
+      "externalBlockerKind": "ANDROID_SDK_LICENSE_ACCEPTANCE_REQUIRED",
+      "evidence": [
+        "Pinned Node 22.23.1, npm 10.9.8, Temurin JDK 17.0.19+10, and Maestro 2.6.1 archives were checksum-verified and their exact binaries ran from ignored artifacts/toolchains paths.",
+        "Android command-line tools, API 36 platform/build tools, emulator, AVD, and adb remain absent because the operator has not accepted the Android SDK license terms; no direct-download or sdkmanager license prompt was bypassed."
+      ],
+      "smallestNextAction": "Operator reviews and accepts the Android SDK license terms; mobile-primary then installs the pinned command-line tools, API 36 platform/build-tools/emulator, creates one supported AVD, and verifies adb without writing outside the mobile workspace or a system temporary directory."
+    },
+    {
+      "id": "P0-EXIT-004",
+      "area": "architecture-decisions",
+      "disposition": "BLOCKED",
+      "owner": "operator-and-mobile-primary",
+      "blockerIds": ["BL-P0-010"],
+      "externalBlockerKind": "ACCOUNT_AUTHORITY_REQUIRED",
+      "evidence": [
+        "docs/adr/README.md keeps ADR-005, ADR-006, ADR-008, and ADR-010 Proposed pending explicit operator/product/provider/store decisions."
+      ],
+      "smallestNextAction": "Operator approves or revises ADR-005, ADR-006, ADR-008, and ADR-010."
+    },
+    {
+      "id": "P0-EXIT-005",
+      "area": "immutable-source-baseline",
+      "disposition": "PASS",
+      "owner": "mobile-primary",
+      "blockerIds": [],
+      "externalBlockerKind": null,
+      "evidence": [
+        "The canonical full source-lock verifier passes both frozen repositories and the exact approved frontend working-tree fingerprints."
+      ],
+      "smallestNextAction": "Re-run the canonical full source lock before and after every milestone."
+    },
+    {
+      "id": "P0-EXIT-006",
+      "area": "backend-security-ownership",
+      "disposition": "BLOCKED",
+      "owner": "backend-operator",
+      "blockerIds": ["BL-P0-007"],
+      "externalBlockerKind": "ACCOUNT_AUTHORITY_REQUIRED",
+      "evidence": [
+        "docs/backend-security-release-checklist.json has namedBackendOwner null, separate authorization NOT_AUTHORIZED, and authorizedStagingRevision null."
+      ],
+      "smallestNextAction": "Operator separately authorizes the backend hardening/staging workstream, names its owner, and names the versioned staging revision."
+    },
+    {
+      "id": "P0-EXIT-007",
+      "area": "design-contract-baselines",
+      "disposition": "BLOCKED",
+      "owner": "design-operator-and-backend-operator",
+      "blockerIds": ["BL-P0-004", "BL-P0-006", "BL-P0-007"],
+      "externalBlockerKind": "ACCOUNT_AUTHORITY_REQUIRED",
+      "evidence": [
+        "docs/phase0-baseline.json keeps all 23 route visual baselines and all six contract fixture families BLOCKED.",
+        "docs/contracts/operation-schema-registry.json keeps all 28 inventory groups UNRESOLVED with zero operations, manifests, or fixtures."
+      ],
+      "smallestNextAction": "Operator confirms live Figma access and sanitization approval; separately authorized staging owners then provide versioned deployed contracts and sanitized positive/negative captures."
+    }
+  ]
+}

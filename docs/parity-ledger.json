@@ -1,0 +1,2208 @@
+{
+  "$schema": "./schemas/parity-ledger.schema.json",
+  "version": 1,
+  "source": {
+    "markdown": "docs/PARITY_LEDGER.md",
+    "closureRule": "docs/PARITY_LEDGER.md#closure-procedure-for-any-ledger-row"
+  },
+  "vocabularies": {
+    "status": [
+      "NS",
+      "IMP",
+      "VI",
+      "VA",
+      "BL-BE",
+      "DEF-A",
+      "PASS"
+    ],
+    "evidence": [
+      "U",
+      "C",
+      "R",
+      "K",
+      "E",
+      "V",
+      "A",
+      "P",
+      "S",
+      "D"
+    ],
+    "access": [
+      "PUBLIC",
+      "PUBLIC-GATED",
+      "AUTH",
+      "PROTECTED",
+      "DEV"
+    ]
+  },
+  "sections": [
+    {
+      "key": "routes",
+      "heading": "Route ledger",
+      "columns": [
+        "Web route and source",
+        "Proposed native surface",
+        "Access",
+        "Parity contract",
+        "Current data truth",
+        "Minimum evidence",
+        "Status"
+      ],
+      "rows": [
+        {
+          "id": "R-001",
+          "values": [
+            "/; src/app/page.tsx, LandingView.tsx",
+            "public/index",
+            "PUBLIC",
+            "Landing content, account creation/sign-in entry, Google OAuth entry if retained; valid session redirects to Home without flash",
+            "Auth/deployed redirect contract requires verification",
+            "C,R,K,E,V,A,S,D",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "R-002",
+          "values": [
+            "/signin; src/app/signin/page.tsx, SignInView.tsx",
+            "auth/sign-in",
+            "PUBLIC",
+            "Sign-in, sign-up, mode selection, validation, resend cooldown, reset request, Google and Apple policy, errors, loading, keyboard/autofill, cancellation",
+            "Supabase Auth candidate; provider/dashboard config required",
+            "U,C,R,K,E,V,A,S,D",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "R-003",
+          "values": [
+            "/reset-password; ResetPasswordView.tsx",
+            "auth/reset-password and callback",
+            "PUBLIC",
+            "Cold/warm/foreground recovery link, token/code validation, password update, expired/reused/malformed link, success routing",
+            "Browser hash/query code must be replaced with PKCE/deep links",
+            "U,C,R,K,E,V,A,S,D",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "R-004",
+          "values": [
+            "/terms; TermsView.tsx",
+            "public/terms",
+            "PUBLIC",
+            "Full terms content, readable typography, accessible links, version/date; add direct Privacy entry if release policy requires it",
+            "Static content; analytics-consent text currently conflicts with behavior",
+            "C,E,V,A,S",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "R-005",
+          "values": [
+            "/feed; src/app/feed/page.tsx, Feed.tsx",
+            "app tabs/home",
+            "PUBLIC-GATED",
+            "My Life, Government Actions, Politicians' Votes tabs; refresh/pagination; desktop update intent adapted natively; tracked state; skeleton/empty/error/offline; public/signed-in variants",
+            "Several panels/metrics are partial, unavailable, or placeholder; first 20 currently SSR",
+            "U,C,R,K,E,V,A,P,S,D",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "R-006",
+          "values": [
+            "/gov_actions_feed; GovActionsFeed.tsx",
+            "app tabs/government-actions",
+            "PUBLIC-GATED",
+            "Search, pagination, All/Tracking scope, action-type and interest filters, tracking, vote details, refresh/offline/errors",
+            "Public authorization and deployed search contracts require proof",
+            "U,C,R,K,E,V,A,P,S,D",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "R-007",
+          "values": [
+            "/documents/[id]; Documents views",
+            "app/documents/[id]",
+            "PUBLIC-GATED",
+            "Complete detail hierarchy, metadata, tracking, support/oppose/contact, personal analysis, sources/overview presentations, share/deep link",
+            "Mixed Edge/FastAPI/Realtime; async production routes reported 404",
+            "U,C,R,K,E,V,A,P,S,D",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "R-008",
+          "values": [
+            "/politicians; PoliticianFeed.tsx",
+            "app tabs/politicians",
+            "PUBLIC-GATED",
+            "Search/filter/sort; Tracking/All; senator/representative/executive filters; image, bio, honor, ranking, donations, track control; pagination/empty/error/offline",
+            "Direct table reads plus functions; public authorization needs proof",
+            "U,C,R,K,E,V,A,P,S,D",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "R-009",
+          "values": [
+            "/politician/[id]; PoliticianData.tsx and profile views",
+            "app/politicians/[id]",
+            "PUBLIC-GATED",
+            "Profile header, honor, sources, image attribution, track, Votes/Promises/Money/Sponsored Gov Action/History tabs, link/deep link",
+            "Votes/promises/sponsored legislation are fixtures; some metrics placeholders",
+            "U,C,R,K,E,V,A,P,S,D",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "R-010",
+          "values": [
+            "/search; SearchView.tsx, SearchResults.tsx",
+            "app/search",
+            "PROTECTED",
+            "Debounce, grouped bill/politician results, type/office/party/branch/status filters, accordion/detail affordances, history/load more, no-results/error/offline",
+            "Search Edge contract needs auth/rate/pagination validation; inbound filter query currently ignored",
+            "U,C,R,K,E,V,A,P,S,D",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "R-011",
+          "values": [
+            "/tracking; TrackingView.tsx",
+            "app/tracking",
+            "PROTECTED",
+            "Tracked politicians and actions; All/Congress/Executive filters; empty guidance; remove/undo/rollback; route to Search",
+            "Almost no current inbound navigation; missing icon/contrast debt; empty copy references nonexistent index",
+            "U,C,R,K,E,V,A,P,S,D",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "R-012",
+          "values": [
+            "/power_rankings; UserRanking.tsx",
+            "app tabs/power-rankings",
+            "PROTECTED",
+            "Opt-in leaderboard, pagination/load more, profile popout, privacy; unsupported scopes/search not presented as live",
+            "Only All scope works; Tracking/You/search lack backend support",
+            "U,C,R,K,E,V,A,P,S,D",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "R-013",
+          "values": [
+            "/settings; UserProfile.tsx",
+            "app/settings",
+            "PROTECTED",
+            "Email preferences that exist, edit-profile entry, data/privacy contact, theme if supported, terms/privacy, logout, destructive deletion; disabled behavior truthful",
+            "Two preference controls unavailable; deletion completeness unproven",
+            "U,C,R,K,E,V,A,S,D",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "R-014",
+          "values": [
+            "/settings/profile-card; EditProfileCardView.tsx",
+            "app/settings/profile-card",
+            "PROTECTED",
+            "Edit seven data groups, live profile preview/details, ranking opt-in, per-field visibility, validation/save/rollback/unsaved changes",
+            "Profile/RPC/Storage contract needs current migration/deployed proof",
+            "U,C,R,K,E,V,A,S,D",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "R-015",
+          "values": [
+            "/onboarding; src/app/onboarding/page.tsx",
+            "onboarding/index resolver",
+            "AUTH",
+            "Bootstrap saved profile and resume first unanswered step; no content flash; retry/error/revoked-session handling",
+            "Supabase profile bootstrap candidate; current five-second fallback is not copied",
+            "U,C,R,K,E,A,S,D",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "R-016",
+          "values": [
+            "/onboarding/name; NameStep",
+            "onboarding/name",
+            "AUTH",
+            "Username 3–20 characters, debounce availability, conflict/rate/error behavior, live preview, keyboard submit",
+            "Availability function/RPC requires contract tests",
+            "U,C,R,K,E,V,A,S,D",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "R-017",
+          "values": [
+            "/onboarding/location; LocationStep",
+            "onboarding/location",
+            "AUTH",
+            "Five-digit ZIP validation, lookup, derived city/state, missing ZIP/error/offline, manual input only",
+            "ZIP PostgREST path; no device location permission required",
+            "U,C,R,K,E,V,A,S,D",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "R-018",
+          "values": [
+            "/onboarding/interests; InterestsStep",
+            "onboarding/interests",
+            "AUTH",
+            "Ranked selection, at least one, ordering, limits if any, persistence, live preview, large-text reflow",
+            "Interest catalog/profile functions need deployed proof",
+            "U,C,R,K,E,V,A,S,D",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "R-019",
+          "values": [
+            "/onboarding/ideology; IdeologyStep",
+            "onboarding/ideology",
+            "AUTH",
+            "Alignment options, selected/disabled states, optionality exactly preserved, persistence/live preview",
+            "Demographics contract requires current source/deployed reconciliation",
+            "U,C,R,K,E,V,A,S,D",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "R-020",
+          "values": [
+            "/onboarding/occupation; OccupationStep",
+            "onboarding/occupation",
+            "AUTH",
+            "Industry, role, owner/veteran/union/student/parent flags, optional/skip semantics, form/keyboard/accessibility",
+            "Demographics contract requires proof; no invented categories",
+            "U,C,R,K,E,V,A,S,D",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "R-021",
+          "values": [
+            "/onboarding/about-you; AboutYouStep",
+            "onboarding/about-you",
+            "AUTH",
+            "Age, income, housing, immigration, healthcare; optional/skip; privacy copy; no analytics capture",
+            "Sensitive demographics; consent/disclosure review required",
+            "U,C,R,K,E,V,A,S,D",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "R-022",
+          "values": [
+            "/onboarding/avatar; AvatarStep",
+            "onboarding/avatar",
+            "AUTH",
+            "Pick/cancel/deny/limited/corrupt/oversize/HEIC, crop/resize/compress/upload/retry, retain default, live preview",
+            "Storage policy and server-side validation need proof",
+            "U,C,R,K,E,V,A,P,S,D",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "R-023",
+          "values": [
+            "/onboarding/complete; CompleteStep",
+            "onboarding/complete",
+            "AUTH",
+            "Card/details preview, ranking/privacy configuration, atomic completion, retry/idempotency, enter Home",
+            "Profile writes and visibility RPCs need migration/deployed proof",
+            "U,C,R,K,E,V,A,S,D",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        }
+      ]
+    },
+    {
+      "key": "documents",
+      "heading": "Document-detail subflow ledger",
+      "columns": [
+        "Source surface",
+        "Native contract",
+        "Current data truth",
+        "Minimum evidence",
+        "Status"
+      ],
+      "rows": [
+        {
+          "id": "D-001",
+          "values": [
+            "Header/article summary",
+            "Title, jurisdiction/type/date/status, image/source attribution, tracking/share, long/missing content",
+            "Candidate live data with nullable fields",
+            "C,K,E,V,A,P",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "D-002",
+          "values": [
+            "Minute Brief",
+            "Exact hierarchy/content/provenance, unavailable/partial state, large text, copy/share where present",
+            "Some narrative sourcing is partial",
+            "U,C,K,E,V,A,S",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "D-003",
+          "values": [
+            "Main Facts",
+            "Ordered facts, sources/citations, empty/null/long states",
+            "Contract shape must be captured",
+            "U,C,K,E,V,A",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "D-004",
+          "values": [
+            "Real World Impact",
+            "Primary/secondary tiers and current semantic color intent; no color-only meaning",
+            "Contract/nullable score verification required",
+            "U,C,K,E,V,A",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "D-005",
+          "values": [
+            "Party Stance",
+            "Party columns/content, source/provenance, unknown/no-data states",
+            "Missing data must not be inferred",
+            "U,C,K,E,V,A,S",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "D-006",
+          "values": [
+            "Why Now",
+            "Narrative, sources, long/empty state",
+            "Candidate analysis data",
+            "U,C,K,E,V,A",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "D-007",
+          "values": [
+            "Constitutionality",
+            "Analysis/disclaimer/source handling, unavailable state",
+            "Candidate analysis data",
+            "U,C,K,E,V,A,S",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "D-008",
+          "values": [
+            "Metadata/status/categories/sponsor",
+            "Status language, category impacts, sponsor image/name/party/honor, missing portrait/sponsor/score",
+            "Multiple Edge/table calls; nullable behavior important",
+            "U,C,K,E,V,A,P",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "D-009",
+          "values": [
+            "Sources and overview dialogs",
+            "Native sheet/modal presentation, link allowlist, focus/dismiss/back, long list",
+            "External links require validation",
+            "C,E,V,A,S,D",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "D-010",
+          "values": [
+            "Track/support/oppose",
+            "Auth prompt/intended route, optimistic state, duplicate tap, rollback, cross-screen invalidation",
+            "Auth and mutation contracts require proof",
+            "U,C,R,K,E,A,S",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "D-011",
+          "values": [
+            "Personal analysis",
+            "Request, pending persistence, Realtime completion, polling fallback, background/kill/resume, duplicate/idempotent/error/timeout",
+            "Required production route reportedly 404; queue durability unsafe",
+            "U,C,K,E,A,P,S,D",
+            "BL-BE"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "D-012",
+          "values": [
+            "Contact reasons and generated email",
+            "Stance/tone/reasons, request states, Realtime/poll recovery, duplicate prevention, generated content, clipboard, phone/form link",
+            "Two required production routes reportedly 404; queued tokens/durability risk",
+            "U,C,K,E,V,A,P,S,D",
+            "BL-BE"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        }
+      ]
+    },
+    {
+      "key": "politicians",
+      "heading": "Politician and ranking subflow ledger",
+      "columns": [
+        "Surface",
+        "Native contract",
+        "Current data truth",
+        "Minimum evidence",
+        "Status"
+      ],
+      "rows": [
+        {
+          "id": "P-001",
+          "values": [
+            "Politician card/header",
+            "Image attribution/fallback, name/party/office/state, honor/ranking, track state, long content",
+            "Mixed tables/functions; nullable images",
+            "U,C,K,E,V,A,P",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "P-002",
+          "values": [
+            "Votes tab",
+            "Vote rows/detail, filter/empty/source behavior; visibly non-live if retained",
+            "Explicit fixture/sample data",
+            "U,C,E,V,A,S",
+            "BL-BE"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "P-003",
+          "values": [
+            "Promises tab",
+            "Promise status/detail/source behavior; visibly non-live if retained",
+            "Explicit fixture/sample data",
+            "U,C,E,V,A,S",
+            "BL-BE"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "P-004",
+          "values": [
+            "Money/donations",
+            "Donor/category/value formatting, missing data, sources",
+            "Candidate live functions/tables",
+            "U,C,K,E,V,A,S",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "P-005",
+          "values": [
+            "Sponsored government action",
+            "Sponsor/co-sponsor rows and detail linking",
+            "Explicit fixture/sample data",
+            "U,C,E,V,A,S",
+            "BL-BE"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "P-006",
+          "values": [
+            "History/honor",
+            "Honor grade/history/source disclosure, empty/null behavior",
+            "Candidate live data",
+            "U,C,K,E,V,A,S",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "P-007",
+          "values": [
+            "Track/untrack politician",
+            "Optimistic update, rapid taps, rollback, dedupe, user isolation, suggested lists",
+            "Mutation/get-user function authorization needs audit",
+            "U,C,K,E,A,P,S",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "P-008",
+          "values": [
+            "Power-ranking profile popout",
+            "Native sheet/profile, privacy visibility, link/accessibility/back",
+            "Public-profile RPC and consent/visibility proof required",
+            "U,C,K,E,V,A,S",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "P-009",
+          "values": [
+            "Unsupported ranking scopes/search",
+            "Hide or explain only through approved product decision; never active-looking disabled functionality",
+            "Missing backend",
+            "C,E,V,A",
+            "BL-BE"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        }
+      ]
+    },
+    {
+      "key": "settings",
+      "heading": "Settings, privacy, and identity subflow ledger",
+      "columns": [
+        "Surface",
+        "Native contract",
+        "Current data truth",
+        "Minimum evidence",
+        "Status"
+      ],
+      "rows": [
+        {
+          "id": "S-001",
+          "values": [
+            "Profile identity and username",
+            "Load/edit/save, availability, conflicts, cancel/unsaved changes, long text",
+            "Newer frontend migrations may not match deployed state",
+            "U,C,K,E,V,A,S",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "S-002",
+          "values": [
+            "Ranked interests/demographics",
+            "Exact fields, ordering, optionality, visibility, privacy text",
+            "Sensitive data; contract and consent proof required",
+            "U,C,K,E,V,A,S",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "S-003",
+          "values": [
+            "Avatar update",
+            "Same native pipeline and ownership rules as onboarding, old-file cleanup",
+            "Storage/deletion behavior needs integration proof",
+            "U,C,K,E,V,A,P,S,D",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "S-004",
+          "values": [
+            "Email preferences",
+            "Only settings backed by real behavior are interactive; save/rollback/error",
+            "Two current toggles are disabled",
+            "U,C,K,E,V,A",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "S-005",
+          "values": [
+            "Ranking opt-in and field visibility",
+            "Explicit consent, public profile preview, save/rollback",
+            "RPC/migration/deployed reconciliation required",
+            "U,C,K,E,V,A,S",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "S-006",
+          "values": [
+            "Analytics consent",
+            "Consent before initialization/identify, change/revoke, privacy text parity, user reset",
+            "Current web initializes PostHog unconditionally and identifies with email",
+            "U,C,E,A,S",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [
+              "docs/adr/ADR-009-analytics-and-diagnostics.md"
+            ],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "S-007",
+          "values": [
+            "Logout",
+            "Confirm only if needed, revoke/clear session, cache/files/subscriptions/jobs/analytics wipe, redirect",
+            "Native implementation required",
+            "U,C,R,K,E,A,S,D",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "S-008",
+          "values": [
+            "Account deletion",
+            "Clear confirmation, reauth if required, disposable-user request, partial failure, retry/support, full local purge",
+            "Edge implementation soft-fails some cleanup; deployed body unknown",
+            "U,C,R,K,E,A,S,D",
+            "BL-BE"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "S-009",
+          "values": [
+            "Terms, Privacy, support, data control",
+            "Direct discoverable links, readable content, external link safety",
+            "Privacy currently buried in Terms; URLs/owners required",
+            "C,E,V,A,S",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        }
+      ]
+    },
+    {
+      "key": "crossCutting",
+      "heading": "Cross-cutting platform ledger",
+      "columns": [
+        "Capability",
+        "Acceptance contract",
+        "Minimum evidence",
+        "Status"
+      ],
+      "rows": [
+        {
+          "id": "X-001",
+          "values": [
+            "Immutable source lock",
+            "Recorded frontend/backend SHAs and working-tree note checked before/after every milestone; no source writes/artifacts",
+            "U,E,S",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "X-002",
+          "values": [
+            "App bootstrap",
+            "Deterministic splash/font/session/profile initialization; offline/error/retry; no unauthorized flash",
+            "U,C,R,E,V,A,P,S,D",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "X-003",
+          "values": [
+            "Session lifecycle",
+            "Secure atomic storage, size/chunk failure recovery, one refresh lifecycle, restart/background/revoke/concurrency, user switch",
+            "U,C,K,E,P,S,D",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "X-004",
+          "values": [
+            "Auth/provider deep links",
+            "Custom scheme plus universal/app links; cold/warm/foreground; PKCE one-time exchange; allowlist and malicious-link rejection",
+            "U,R,K,E,S,D",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "X-005",
+          "values": [
+            "Navigation shell",
+            "One accepted tab order, explicit Search/Tracking entry, nested details, no incorrect active tab, iOS edge back, Android predictive Back",
+            "C,R,E,V,A,D",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "X-006",
+          "values": [
+            "Public/onboarding/protected gates",
+            "Exact anonymous, incomplete-profile, complete-profile, expired-session matrix and intended-destination restoration",
+            "U,C,R,K,E,S",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "X-007",
+          "values": [
+            "Safe areas and keyboard",
+            "Notch/Dynamic Island/home indicator/status/navigation bar/IME/cutout/rotation/split-view coverage",
+            "C,E,V,A,D",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "X-008",
+          "values": [
+            "Responsive/window classes",
+            "Compact/medium/expanded structures; tablets/foldables/landscape restructure rather than stretch; core functions remain present",
+            "C,E,V,A,P,D",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "X-009",
+          "values": [
+            "Typography",
+            "Fonts/weights licensed and bundled; semantic roles; 100% and 200% text; truncation/wrap/localization readiness",
+            "C,E,V,A,P,D",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [
+              "docs/adr/ADR-004-assets-and-icons.md"
+            ],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "X-010",
+          "values": [
+            "Theme and contrast",
+            "Semantic light/dark roles, increased contrast, no color-only state, approved platform-specific baselines",
+            "U,C,E,V,A",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [
+              "docs/adr/ADR-004-assets-and-icons.md"
+            ],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "X-011",
+          "values": [
+            "Motion",
+            "Native transitions, purpose, interruption, Reduce Motion/Remove Animations, no scroll jank",
+            "C,E,V,A,P,D",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "X-012",
+          "values": [
+            "Touch and gestures",
+            "At least 44pt iOS and 48dp Android targets, spacing, press/disabled/selected states, system gestures preserved",
+            "C,E,V,A,D",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "X-013",
+          "values": [
+            "Loading/empty/error/offline",
+            "Deterministic state for every remote component; retry and stale-data messaging; no false blanks",
+            "U,C,K,E,V,A",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [
+              "docs/adr/ADR-003-cache-and-offline-policy.md"
+            ],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "X-014",
+          "values": [
+            "Data transport",
+            "Screens cannot call raw fetch/Supabase; typed allowlist, stable errors, URL joining, HTTPS, timeout/cancel/retry/request IDs",
+            "U,K,E,P,S",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [
+              "docs/adr/ADR-003-cache-and-offline-policy.md"
+            ],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "X-015",
+          "values": [
+            "Cache and offline",
+            "Resource policies, user/env namespace, approved persistence, safe idempotent mutation policy, atomic private-data wipe",
+            "U,C,K,E,P,S",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [
+              "docs/adr/ADR-003-cache-and-offline-policy.md"
+            ],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "X-016",
+          "values": [
+            "Realtime/app lifecycle",
+            "Subscribe/ack/unsubscribe, auth change, disconnect, foreground reconcile, polling fallback, terminal timeout",
+            "U,C,K,E,P,S,D",
+            "BL-BE"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "X-017",
+          "values": [
+            "Images/assets",
+            "Provenance manifest, verified SVG/raster pipeline, density/cache/fallback, credits, large-asset optimization",
+            "U,C,E,V,A,P,S",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [
+              "docs/adr/ADR-004-assets-and-icons.md"
+            ],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "X-018",
+          "values": [
+            "External links/clipboard/share",
+            "Scheme/domain allowlist, capability failure, accessible feedback, no unsafe redirect/content leak",
+            "U,C,E,A,S,D",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "X-019",
+          "values": [
+            "Analytics",
+            "Consent-gated PostHog RN, manual route events, event dictionary, dedupe, sensitive-payload block, logout/delete reset",
+            "U,C,E,A,S",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [
+              "docs/adr/ADR-009-analytics-and-diagnostics.md"
+            ],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "X-020",
+          "values": [
+            "Crash/diagnostics",
+            "Approved consent/redaction, release/env/build tags, source maps handled securely, no debug surface in production",
+            "U,E,P,S,D",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [
+              "docs/adr/ADR-009-analytics-and-diagnostics.md"
+            ],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "X-021",
+          "values": [
+            "Security/privacy",
+            "Threat model, MASVS review, secret/binary/dependency/static scans, RLS/IDOR matrix, permissions/data disclosure match",
+            "U,K,E,S,D",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [
+              "docs/adr/ADR-007-backend-hardening-boundary.md",
+              "docs/adr/ADR-009-analytics-and-diagnostics.md"
+            ],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "X-022",
+          "values": [
+            "Performance",
+            "Release-build cold/warm start, navigation, JS/UI frames, memory growth, lists/images/network/bundle; no N+1",
+            "U,E,P,D",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "X-023",
+          "values": [
+            "Localization/readiness",
+            "Stable locale/time zone, long strings, date/number/currency, RTL layout safety even if launch is English-only",
+            "U,C,E,V,A",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "X-024",
+          "values": [
+            "Permissions",
+            "Request only photos when user acts; denial/limited paths; no location or notification permission without approved capability",
+            "U,C,E,A,S,D",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [
+              "docs/adr/ADR-004-assets-and-icons.md"
+            ],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "X-025",
+          "values": [
+            "Build/update integrity",
+            "Reproducible development/preview/production builds, runtime-version/OTA compatibility, rollback, binary checksum/SBOM",
+            "U,E,P,S,D",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "X-026",
+          "values": [
+            "Store completeness",
+            "Icons/splash/screenshots/metadata, privacy manifest/App Privacy/Data Safety, government/news disclosures, support/privacy/deletion URLs, demo account",
+            "E,V,A,S,D",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [
+              "docs/adr/ADR-009-analytics-and-diagnostics.md"
+            ],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "X-027",
+          "values": [
+            "Backend release readiness",
+            "Revalidate and close all applicable P0/P1 gaps, deployed/source/migration drift, async 404s, rate/auth/deletion/queue risks",
+            "K,E,P,S,D",
+            "BL-BE"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "X-028",
+          "values": [
+            "Government information trust",
+            "Primary .gov source links, visible unaffiliated-government/political-entity disclosure, factual provenance, news declaration if applicable",
+            "C,K,E,V,A,S",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "X-029",
+          "values": [
+            "AI disclosure and privacy",
+            "Clear explanation before third-party AI processing, consent/legal basis, data minimization, retention/deletion/provider inventory",
+            "C,K,E,A,S",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [
+              "docs/adr/ADR-009-analytics-and-diagnostics.md"
+            ],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "X-030",
+          "values": [
+            "Notification scope",
+            "No push permission or active-looking push UI in MVP unless token/backend/deep-link/consent contracts are separately approved and complete",
+            "C,K,E,A,S,D",
+            "BL-BE"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        }
+      ]
+    },
+    {
+      "key": "qa",
+      "heading": "Development-only QA conversion ledger",
+      "columns": [
+        "Web harness",
+        "Native replacement",
+        "State coverage",
+        "Minimum evidence",
+        "Status"
+      ],
+      "rows": [
+        {
+          "id": "Q-001",
+          "values": [
+            "/qa/auth-primitives",
+            "Dev-client auth specimen catalogue",
+            "Fourteen signed-out/auth states, field/submit/error/cooldown/provider variants",
+            "C,V,A,S",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "Q-002",
+          "values": [
+            "/qa/card-holder",
+            "Dev-client remote-card and async-state catalogue",
+            "Loading/populated/empty/error/offline/timeout/unauthorized/long/pending/success/rollback/stale",
+            "C,V,A,P",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "Q-003",
+          "values": [
+            "/qa/mobile-shell",
+            "Dev-client shell/device catalogue",
+            "Header/tab/drawer/safe-area/theme/font/size/connectivity variants",
+            "C,R,V,A,P",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "Q-004",
+          "values": [
+            "Contrast oracle/manual gates",
+            "Native semantic/geometry/visual harness",
+            "Contrast, overflow/clipping, target size, state matrix, platform baselines, zero-measurement fail closed",
+            "U,C,V,A",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "Q-005",
+          "values": [
+            "Release exclusion",
+            "Build-time and binary assertion",
+            "No QA route, fixture debug menu, credentials, or sample admin surface in production",
+            "U,E,S",
+            "NS"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        }
+      ]
+    },
+    {
+      "key": "webDebt",
+      "heading": "Known web debt that must not be normalized as native parity",
+      "columns": [
+        "Current evidence",
+        "Native requirement"
+      ],
+      "rows": [
+        {
+          "id": "WD-001",
+          "values": [
+            "54 distinct under-44px controls in tablet census",
+            "Meet 44pt iOS and 48dp Android minimums; log any exception as a blocking accessibility defect"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "WD-002",
+          "values": [
+            "Mobile feed layout shift around 0.906 versus 0.1 budget",
+            "Use stable skeleton/content geometry and assert visible layout-jump behavior in native"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "WD-003",
+          "values": [
+            "Missing tracking icon across widths",
+            "Supply verified accessible native icon and selected/unselected state"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "WD-004",
+          "values": [
+            "Low tracking contrast",
+            "Meet applicable contrast/non-color state requirements in both themes"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "WD-005",
+          "values": [
+            "Refresh-token race/401 storm",
+            "One process-locked native refresh lifecycle with concurrency/foreground tests"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "WD-006",
+          "values": [
+            "One tracked-state request per feed card",
+            "Batch/cache tracked state and enforce request-count/performance budget"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "WD-007",
+          "values": [
+            "Ignored Search filter query from Tracking",
+            "Implement a real typed filter handoff or remove the misleading parameter"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "WD-008",
+          "values": [
+            "Tracking empty copy points to nonexistent Documents index",
+            "Rewrite to the accepted Search/discovery destination through product decision"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "WD-009",
+          "values": [
+            "Analytics policy says consent but PostHog initializes unconditionally and identifies by email",
+            "Consent before initialization; no email identity property unless explicitly approved"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "WD-010",
+          "values": [
+            "No portable CI evidence despite rich ignored local QA artifacts",
+            "Produce deterministic CI artifacts with manifests and retention"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        }
+      ]
+    },
+    {
+      "key": "initialDecisions",
+      "heading": "Initial product decisions required in Phase 0",
+      "columns": [
+        "Question",
+        "Recommended starting position"
+      ],
+      "rows": [
+        {
+          "id": "DEC-001",
+          "values": [
+            "Main tab order",
+            "Use one compact order across platforms based on product priority and thumb reach; do not inherit desktop/mobile conflict"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "DEC-002",
+          "values": [
+            "Search placement",
+            "Make Search an explicit header action or destination reachable from Home, Government Actions, Politicians, and Tracking"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "DEC-003",
+          "values": [
+            "Tracking placement",
+            "Provide a clear profile/header or nested destination; preserve deep-linkability and avoid a fifth tab unless product priority supports it"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "DEC-004",
+          "values": [
+            "Anonymous civic browsing",
+            "Preserve only after anonymous contract tests pass; otherwise change access policy explicitly rather than failing after navigation"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "DEC-005",
+          "values": [
+            "Fixture-backed politician panels",
+            "Remove or feature-flag from beta/store builds until real data exists; fixtures remain in test harness only"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "DEC-006",
+          "values": [
+            "Power Ranking unsupported scopes",
+            "Hide unavailable scopes in release UI until backend support exists"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "DEC-007",
+          "values": [
+            "Push notifications",
+            "Exclude from parity MVP; current product has no push backend and should request no notification permission"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "DEC-008",
+          "values": [
+            "Device location",
+            "Do not request; the product uses manual ZIP entry"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "DEC-009",
+          "values": [
+            "Google login on iOS",
+            "Add Sign in with Apple and test account-linking/provider edge cases"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "DEC-010",
+          "values": [
+            "Tablet support",
+            "Support adaptive layouts and multitasking from the architecture; define whether launch requires tablet-specific optimized screens"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "DEC-011",
+          "values": [
+            "Terms/Privacy",
+            "Add a direct, current Privacy Policy surface and URL, aligned with actual analytics/AI/data behavior"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [
+              "docs/adr/ADR-009-analytics-and-diagnostics.md"
+            ],
+            "sourceLockResult": null
+          }
+        },
+        {
+          "id": "DEC-012",
+          "values": [
+            "Government/news positioning",
+            "Provide primary sources and unaffiliated disclosure; decide News category/declaration before metadata work"
+          ],
+          "closureEvidence": {
+            "mobileImplementationRefs": [],
+            "testIds": [],
+            "iosEvidence": [],
+            "androidEvidence": [],
+            "owner": null,
+            "deviationDecisionRefs": [],
+            "sourceLockResult": null
+          }
+        }
+      ]
+    }
+  ]
+}
